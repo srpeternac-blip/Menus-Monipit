@@ -49,6 +49,10 @@ dialog::backdrop{background:#04120acc}dialog h2{font-size:25px;margin-bottom:14p
 .q{font-style:normal;font-size:13px;font-weight:700;border-radius:5px;padding:1px 5px;background:var(--act);color:var(--on)}em{display:block;font:600 15px/1.4 Figtree,sans-serif;color:var(--tom)}.raro{margin-top:16px;padding:14px 16px;border-radius:16px;background:var(--field)}.raro .chips button{background:var(--bg)}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);border-radius:26px;padding:6px 8px 6px 20px;display:flex;align-items:center;gap:8px;z-index:9;width:max-content;max-width:94vw;min-height:48px}
 #toast button{min-height:40px;padding:0 14px;font-weight:700;text-decoration:underline}
+#pb h2{font-size:22px;margin-bottom:10px}.idea{background:var(--pas);border-radius:16px;padding:14px 16px;margin:14px 0}.idea .btn,.idea .chips button{background:var(--bg)}.idea .btn.p,.idea .chips [aria-pressed=true]{background:var(--act)}.idea .chips{margin:12px 0}#sal .chips button{padding-block:8px;line-height:1.2;text-align:left}.idea input[type=text]{margin-bottom:12px}
+.chips [aria-pressed=true]{background:var(--act);color:var(--on)}#dlg .chips{margin:12px 0}.cats{margin-top:14px}.cat{border-top:1px solid var(--line)}.cat:last-child{border-bottom:1px solid var(--line)}.cab{display:flex;align-items:center;gap:8px}.cab h3{flex:1;font-size:22px}.cab .btn{min-height:44px;padding:0 16px;color:var(--act);flex:none}
+.abre{display:flex;align-items:center;gap:10px;width:100%;min-height:62px;text-align:left;font-weight:700}.abre::before{content:"";width:8px;height:8px;border:solid var(--soft);border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);flex:none}.abre[aria-expanded=true]::before{transform:rotate(45deg)}.abre::after{content:attr(data-n);font:500 16px Figtree,sans-serif;color:var(--soft)}
+.cat .idea{margin:2px 0 14px}.cat ul,.res{list-style:none;margin:0 0 12px;padding:0 0 0 18px}.res{padding:0;margin-top:6px}.cat li,.res li{border-top:1px solid var(--line)}.res li{padding:10px 0}.res span,.dos span{display:block}.pl{width:100%;min-height:48px;text-align:left;font-weight:500;padding:8px 0}.mas{padding:2px 0 14px}.mas .chips{margin:8px 0}.cat>.btn.x{margin-bottom:14px}.dos{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.dos div{flex:1}.dos+.row{margin-top:8px}
 </style>
 <main id="app"></main>
 <nav aria-label="Pantallas"><button id="t-semana">Semana</button><button id="t-cole">Menú R</button><button id="t-platos">Platos</button></nav>
@@ -91,53 +95,156 @@ const hoy=()=>mas(new Date(),0),sab=d=>mas(d,-((d.getDay()+1)%7)),semana=n=>[0,1
 const dia=d=>d.toLocaleDateString('es-ES',{weekday:'long'}),dm=d=>d.toLocaleDateString('es-ES',{day:'numeric',month:'short'});
 /* ---- datos ---- */
 const LS='menus3';
-let S={platos:[],plan:{},no:[],cole:{},ing:{},det:{},tag:{},ids:{},raw:{}},sem=0,vista='semana',mes=null,diaR=null,cambia=null,guardadoB=null;
-try{const g=JSON.parse(localStorage.getItem(LS)||'null');if(g&&g.S&&g.B){S=Object.assign(S,g.S);guardadoB=g.B}}catch(e){}
+let S={platos:[],plan:{},no:[],cole:{},ing:{},det:{},tag:{},ids:{},raw:{},cats:{},dis:{},idn:{},borra:[],vuelve:[]},sem=0,vista='semana',mes=null,diaR=null,cambia=null,guardadoB=null,viejo=false;
+try{const g=JSON.parse(localStorage.getItem(LS)||'null');if(g&&g.S&&g.B){S=Object.assign(S,g.S);guardadoB=g.B;if(g.v!==2)viejo=true}}catch(e){}
 /* Cada cambio se guarda al momento en el aparato y enseguida en la hoja de Drive.
    Para que podáis editar los dos: antes de escribir se lee la hoja y solo se cambia encima lo que habéis tocado aquí. */
 const LSURL='menuPitiScriptUrl';let url='',B={},yendo=false,fallo=false,otra=false,copia=true,tm;if(guardadoB)B=guardadoB;
 try{url=localStorage.getItem(LSURL)||''}catch(e){}
-const kd=t=>norm(une(lee(t)));
-function plano(X){const o={};for(const f in X.plan)for(const h in X.plan[f]){const c=X.plan[f][h];if(c&&c.t)o['p|'+f+'|'+h]=(c.m?1:0)+c.t}for(const f in X.cole)if(X.cole[f])o['c|'+f]=X.cole[f];for(const t of X.platos)o['d|'+kd(t)]=t;for(const n in X.ing)o['i|'+n]=X.ing[n];return o}
+const kd=t=>norm(une(lee(t)));const idas={};
+function plano(X){const o={};for(const f in X.plan)for(const h in X.plan[f]){const c=X.plan[f][h];if(c&&c.t)o['p|'+f+'|'+h]=(c.m?1:0)+c.t}for(const f in X.cole)if(X.cole[f])o['c|'+f]=X.cole[f];for(const t of X.platos)o['d|'+kd(t)]=t;for(const t of X.platos){const k=kd(t),T=(X.tag||{})[k];if(T&&T.length)o['e|'+k]=T.join(', ')}for(const n in X.ing)o['i|'+n]=X.ing[n];for(const c in X.cats)o['g|'+c]=X.cats[c];for(const c in X.dis)o['s|'+c]='1';return o}
+/* aparatos que vienen de la versión sin categorías: sus etiquetas ya estaban en Drive, no son cambios pendientes */
+if(viejo){const o=plano(S);for(const k in o)if(k[0]==='e')B[k]=o[k]}
 const dif=(a,b)=>[...new Set([...Object.keys(a),...Object.keys(b)])].filter(k=>a[k]!==b[k]);
-function aplica(X,k,v){const [q,a,h]=k.split('|');if(q==='p'){X.plan[a]=X.plan[a]||{};if(v)X.plan[a][h]={t:v.slice(1),m:+v[0]};else delete X.plan[a][h]}else if(q==='c'){if(v)X.cole[a]=v;else delete X.cole[a]}else if(q==='d'){X.platos=X.platos.filter(t=>kd(t)!==a);if(v)X.platos.push(v)}else if(q==='i'){if(v)X.ing[a]=v;else delete X.ing[a]}}
-const pendiente=()=>dif(plano(S),B).length;
+function aplica(X,k,v){const [q,a,h]=k.split('|');if(q==='p'){X.plan[a]=X.plan[a]||{};if(v)X.plan[a][h]={t:v.slice(1),m:+v[0]};else delete X.plan[a][h]}else if(q==='c'){if(v)X.cole[a]=v;else delete X.cole[a]}else if(q==='d'){X.platos=X.platos.filter(t=>kd(t)!==a);if(v)X.platos.push(v)}else if(q==='i'){if(v)X.ing[a]=v;else delete X.ing[a]}else if(q==='e'){if(v)X.tag[a]=v.split(', ')}else if(q==='g'){if(v)X.cats[a]=v;else delete X.cats[a]}else if(q==='s'){if(v)X.dis[a]='1';else delete X.dis[a]}}
+const pendiente=()=>dif(plano(S),B).length+S.borra.length+S.vuelve.length;
 function estado(){const e=$('#gs');if(e)e.textContent=!url?'Sin conectar a Drive':fallo?'Sin conexión, se guardará al volver':yendo||pendiente()?'Guardando':'Guardado en Drive'}
-const local=()=>{try{localStorage.setItem(LS,JSON.stringify({S,B}))}catch(e){copia=false}};
-function guarda(){local();estado();clearTimeout(tm);tm=setTimeout(sinc,900)}
+const local=()=>{try{localStorage.setItem(LS,JSON.stringify({S,B,v:2}))}catch(e){copia=false}};
+function guarda(){olvida();local();estado();clearTimeout(tm);tm=setTimeout(sinc,900)}
 async function api(action,payload){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,payload})}),j=await r.json();if(!j.ok)throw new Error(j.error||'Error del script');return j.data}
 const lunes=f=>{const d=new Date(f+'T12:00'),g=d.getDay();return iso(mas(d,g===6?2:g===0?1:1-g))},ix=f=>(new Date(f+'T12:00').getDay()+6)%7,deLunes=(w,i)=>iso(mas(new Date(w+'T12:00'),i<5?i:i-7));
 const junta=v=>(Array.isArray(v)?v:v?[v]:[]).filter(x=>x&&x.nombre).map((x,i)=>i?low(String(x.nombre)):String(x.nombre)).join(', ');
 const IMP={carbohidrato:'base',grasasaludable:'nada',grasabuena:'nada',especia:'nada',ignorar:'nada',proteina:'carne'},EXP={base:'carbohidrato',nada:'ignorar',carne:'proteina',huevo:'proteina'};
-function traduce(d){const X={platos:[],plan:{},cole:{...(d.nino||{})},ing:{},det:{},tag:{},ids:{},raw:{},old:{}};
- for(const p of d.platos||[]){const t=String(p.nombre||'').trim(),e=p.etiquetas||[],k=t&&kd(t);if(!t)continue;X.ids[k]=p.id;X.old[k]=p;X.det[k]=String(p.ingredientes||'');X.tag[k]=e;if(!/^s[aá]ndwich/i.test(t)&&!(e.includes('sandwich')&&!e.includes('comida')&&!e.includes('cena')))X.platos.push(t)}
+function traduce(d){const X={platos:[],plan:{},cole:{...(d.nino||{})},ing:{},det:{},tag:{},ids:{},raw:{},old:{},cats:{},dis:{},idn:{}};
+ for(const t of d.tags||[]){const x=String(t);if(x.startsWith('cat:')){const v=x.slice(4),k=slug(v.split('=')[0]);if(k)X.cats[k]=v}else if(x.startsWith('dis:'))X.dis[x.slice(4)]='1'}
+ for(const p of d.platos||[]){const t=String(p.nombre||'').trim(),e=p.etiquetas||[],k=t&&kd(t);if(!t)continue;X.ids[k]=p.id;X.old[k]=p;X.det[k]=String(p.ingredientes||'');const v=X.tag[k]||[];X.tag[k]=e.includes('fijo')?e:v.includes('fijo')?v:[...new Set([...v,...e])];(X.idn[t]=X.idn[t]||[]).push(p.id);X.platos.push(t)}
  for(const k0 in d.menus||{}){let k=k0.trim();if(!/^\d{4}-\d\d-\d\d$/.test(k)){const q=new Date(k);if(isNaN(q))continue;k=iso(q)}const w=d.menus[k0]||{},D=w.days||{};X.raw[k]={turno:w.turno||'normal',days:D};for(const i in D)for(const h of ['comida','cena']){const v=(D[i]||{})[h],t=junta(v);if(t)(X.plan[deLunes(k,+i)]=X.plan[deLunes(k,+i)]||{})[h]={t,m:[].concat(v).some(x=>x&&x.auto)?0:1}}}
  for(const n in d.ingCats||{}){const c=d.ingCats[n];X.ing[norm(n)]=IMP[c]||c}return X}
 function semanaDrive(X,w){const v=X.raw[w]||{turno:'normal',days:{}},D=JSON.parse(JSON.stringify(v.days||{}));for(let i=0;i<7;i++){const f=deLunes(w,i);D[i]=D[i]||{};for(const h of ['comida','cena']){const c=(X.plan[f]||{})[h],t=c&&c.t||'';if(junta(D[i][h])===t&&!!([].concat(D[i][h]||[]).some(x=>x&&x.auto))===!!(t&&!c.m))continue;if(!t){D[i][h]=[];continue}const k=kd(t),p=X.old[k]||{};D[i][h]=[{id:p.id||'',nombre:t,ingredientes:p.ingredientes||partes(t).join(', '),etiquetas:p.etiquetas||[],...(c.m?{}:{auto:1})}]}}return {weekId:w,turno:v.turno,days:D}}
 const partes=t=>{const d=lee(t);return [d.main,...d.parts]};
-const nuevoPlato=t=>{const d=lee(t),c=cats(d),e=d.kind==='pan'?['cena','bocata']:d.cat==='legumbre'?['comida']:['comida','cena'];if(c.has('pescado'))e.push('azul');for(const x of ['legumbre','verdura'])if(c.has(x))e.push(x);if(['pescado','carne','huevo','legumbre'].some(x=>c.has(x)))e.push('proteina');return {id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),nombre:t,ingredientes:partes(t).map(low).join(', '),etiquetas:e}};
+const nuevoPlato=(t,T)=>({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),nombre:t,ingredientes:partes(t).map(low).join(', '),etiquetas:T&&T.length?T:etiq(extras(t),auto(t))});
 /* si los dos guardáis a la vez, uno puede pisar al otro: se mira un poco después y, si tu cambio se ha perdido, se repone */
 function vigila(L,ms){if(L.length)setTimeout(async()=>{try{const V=plano(traduce(await api('load'))),ya=plano(S);let n=0;for(const [k,v,o] of L)if(V[k]===o&&v!==o&&ya[k]===v){if(o===undefined)delete B[k];else B[k]=o;n++}if(n)sinc()}catch(e){}},ms)}
 async function sinc(){if(!url)return;if(yendo){otra=true;return}yendo=true;estado();
  try{const d=await api('load');try{if(!localStorage.getItem('menus3copia'))localStorage.setItem('menus3copia',JSON.stringify(d))}catch(e){}
+  for(const p of [...S.vuelve]){if(!(d.platos||[]).some(x=>x.id===p.id)){await api('savePlato',{plato:p});d.platos.push(p)}delete idas[p.id];S.vuelve=S.vuelve.filter(x=>x.id!==p.id)}
+  for(const id of [...S.borra]){const p=(d.platos||[]).find(x=>x.id===id);if(p){idas[id]=p;await api('deletePlato',{id});d.platos=d.platos.filter(x=>x!==p)}S.borra=S.borra.filter(x=>x!==id)}
   const X=traduce(d),N=plano(X),ini=plano(S),mios0=dif(ini,B),borra=mios0.filter(k=>k[0]==='d'&&!ini[k]),mios=borra.length>5?mios0.filter(k=>!borra.includes(k)):mios0;for(const k of mios)aplica(X,k,ini[k]);const Q=plano(X),cam=dif(Q,N);
-  const vig=mios.filter(k=>k[0]==='p'||k[0]==='c').map(k=>[k,ini[k],N[k]]);
-  const W=new Set();let nino=false,ing=false;for(const k of cam){const [q,a]=k.split('|');if(q==='p')W.add(lunes(a));else if(q==='c')nino=true;else if(q==='i')ing=true;else if(q==='d'){if(Q[k]){if(!X.old[a]){const p=nuevoPlato(Q[k]);X.old[a]=p;X.ids[a]=p.id;X.det[a]=p.ingredientes;X.tag[a]=p.etiquetas;await api('savePlato',{plato:p})}}else if(X.ids[a])await api('deletePlato',{id:X.ids[a]})}}
+  const vig=mios.filter(k=>'pcgs'.includes(k[0])).map(k=>[k,ini[k],N[k]]);
+  const W=new Set();let nino=false,ing=false,gs=false;const nuevos=new Set();for(const k of cam){const [q,a]=k.split('|');if(q==='p')W.add(lunes(a));else if(q==='c')nino=true;else if(q==='i')ing=true;else if(q==='d'){if(Q[k]){if(!X.old[a]){const p=nuevoPlato(Q[k],X.tag[a]);nuevos.add(a);X.old[a]=p;X.ids[a]=p.id;X.det[a]=p.ingredientes;X.tag[a]=p.etiquetas;await api('savePlato',{plato:p})}}else if(X.ids[a])await api('deletePlato',{id:X.ids[a]})}else if(q==='g'||q==='s')gs=true;else if(q==='e'&&Q[k]&&X.old[a]&&!nuevos.has(a))await api('savePlato',{plato:{...X.old[a],etiquetas:X.tag[a]}})}
+  if(gs)await api('saveTags',{tags:[...(Array.isArray(d.tags)?d.tags:[...new Set((d.platos||[]).flatMap(p=>p.etiquetas||[]))]).filter(t=>!/^(cat|dis):/.test(t)),...Object.values(X.cats).map(v=>'cat:'+v),...Object.keys(X.dis).map(v=>'dis:'+v)]});
   for(const w of W){const m=semanaDrive(X,w);X.raw[w]={turno:m.turno,days:m.days};await api('saveWeek',m)}
   if(nino)await api('saveNino',{nino:X.cole});if(ing){const g={...(d.ingCats||{})};for(const k of cam)if(k[0]==='i'){const n=k.slice(2);if(Q[k])g[n]=EXP[Q[k]]||Q[k];else delete g[n]}await api('saveIngCats',{ingCats:g})}
   // lo que se haya tocado mientras se guardaba sigue pendiente
-  const fin=plano(S),tarde=dif(fin,ini);B=Q;for(const k of tarde)aplica(X,k,fin[k]);const antes0=JSON.stringify(plano(S));delete X.old;S={...S,...X};fallo=false;local();vigila(vig,2500);vigila(vig,9000);
-  if(JSON.stringify(plano(S))!==antes0&&!$('#dlg').open&&!ar&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))pinta();if(tarde.length)otra=true}
+  const fin=plano(S),tarde=dif(fin,ini);B=plano(X);for(const k of tarde)aplica(X,k,fin[k]);const antes0=JSON.stringify(plano(S)),lista0=S.platos.join('|');delete X.old;S={...S,...X};olvida();fallo=false;local();vigila(vig,2500);vigila(vig,9000);
+  if((JSON.stringify(plano(S))!==antes0||S.platos.join('|')!==lista0)&&!$('#dlg').open&&!ar&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))pinta();if(tarde.length)otra=true}
  catch(e){fallo=true}
  yendo=false;estado();if(otra){otra=false;clearTimeout(tm);tm=setTimeout(sinc,300)}else if(fallo){clearTimeout(tm);tm=setTimeout(sinc,15000)}}
 const huecos=()=>['comida','cena'],NH={comida:'Comida',cena:'Cena'};
 const get=(f,h)=>(S.plan[f]||{})[h],pon=(f,h,t,m)=>{(S.plan[f]=S.plan[f]||{})[h]={t,m:m?1:0}};
 const tiene=t=>S.platos.some(p=>norm(p)===norm(t));
 const aprende=t=>{const d=lee(t);if(!t.trim()||!conoce(d))return false;const u=quita(canon(t));S.no=S.no.filter(x=>x!==norm(u));if(tiene(u))return false;S.platos.push(u);return true};
-/* en qué hueco va: manda lo que ya tuviera etiquetado en Drive; si no, legumbre a mediodía y bocata por la noche */
-const enHueco=(d,h,f)=>{const T=S.tag[norm(une(d))]||[],a=T.some(x=>/^comida/.test(x)),b=T.some(x=>/^cena/.test(x)),fs=T.some(x=>x==='finde'||x==='domingo');if(fs&&!T.includes('comida')&&!T.includes('cena')&&f&&f.getDay()%6)return false;if(d.kind==='pan')return h==='cena';if(a||b)return h==='comida'?a:b;return h==='comida'||d.cat!=='legumbre'};
+/* en qué hueco va: mandan las categorías del plato; las de finde solo salen en sábado y domingo */
+const enHueco=(d,h,f)=>{if(d.kind==='pan')return h==='cena';const C=catsDe(une(d)),fin=!f||!(f.getDay()%6);if(C.some(x=>/^(comida|cena)/.test(x)))return C.includes(h)||(fin&&C.includes(h+'F'));if(C.includes('bocata'))return h==='cena';return h==='comida'||d.cat!=='legumbre'};
+/* ---- categorías de los platos: las pone la app; lo que confirmáis se guarda en las etiquetas del plato, con la marca «fijo» ---- */
+const CATG=[['comida','Comidas','comida'],['cena','Cenas','cena'],['comidaF','Comidas finde','comida-finde'],['cenaF','Cenas finde','cena-finde'],['bocata','Bocatas','bocata'],['sandwich','Sándwiches','sandwich'],['premium','Comidas premium','premium']];
+const HUECO=[...CATG.map(c=>c[2]),'finde','domingo','fijo'];
+const R_PREM=/langostino|gamba|marisco|sushi|codillo|cordero|entrecot|chuleton|solomillo (de )?(ternera|anojo|buey)|pulpo|carrillera|jamon iberico|rabo de toro|bogavante|vieira/;
+const R_MED=/lenteja|garbanzo|alubia|judias (blancas|pintas)|fabada|potaje|cocido|arroz|paella|risotto|pasta|macarron|espagueti|tallarin|lasana|canelon|fideu|gnoc|noqui|quinoa|cuscus|cucus|estofado|guiso|codillo|muslo|asad|cordero|carrillera|rabo de toro|ensaladilla/;
+const R_FCOM=/paella|risotto|lasana|canelon|carbonara|fideu|asad|codillo|cordero|carrillera|rabo de toro|estofado|ensaladilla|roquefort|gnoc|noqui|cocido|espagueti/;
+const R_FCEN=/pizza|fajita|taco|nacho|quesadilla|empanada|picoteo|perrito|alitas|sushi|poke|tabla de|langostino|gamba|marisco|pulpo|entrecot|chuleton|croqueta|huevos rotos|tortilla (de |con )?patata|solomillo (de )?(ternera|anojo|buey)|vieira|bogavante/;
+/* etiq: etiquetas del plato; u: veces que lo habéis puesto entre semana {comida,cena} */
+function clasifica(nombre,etiq=[],u={}){const n=norm(nombre),e=etiq.map(norm),t=x=>e.includes(x),o=new Set();
+ if(/^(bocata|bocadillo)/.test(n))return ['bocata'];if(/^sandwich/.test(n))return ['sandwich'];
+ const fin=t('finde')||t('domingo')||t('comida-finde')||t('cena-finde'),c=t('comida')||t('comida-finde'),d=t('cena')||t('cena-finde');
+ if(c||d){for(const [si,k] of [[c,'comida'],[d,'cena']]){if(si&&(!fin||(t(k)&&u[k])))o.add(k);if(si&&fin)o.add(k+'F');if(!si&&u[k]>=2)o.add(k)}}
+ else if(t('sandwich'))return ['sandwich'];
+ else if(R_MED.test(n)&&!/^ensalada\b/.test(n))o.add(R_FCOM.test(n)?'comidaF':'comida');
+ else if(R_FCEN.test(n))o.add('cenaF');
+ else{o.add('cena');if(/burg|hamburguesa/.test(n))o.add('cenaF')}
+ if(t('premium')||R_PREM.test(n)){o.add('premium');if(!c&&!d)for(const k of ['comida','cena'])if(o.delete(k))o.add(k+'F')}
+ return CATG.map(x=>x[0]).filter(x=>o.has(x))}
+const propias=()=>Object.keys(S.cats).map(k=>{const [n,w]=S.cats[k].split('=');return {k,n,w:w||''}}),catg=()=>[...CATG,...propias().map(c=>[c.k,c.n,c.k])];
+const nomCat=k=>(catg().find(c=>c[0]===k)||[k,k])[1],listaCat=c=>c.map(nomCat).join(', '),ordena=c=>catg().map(x=>x[0]).filter(x=>c.includes(x));
+const auto=n=>[...clasifica(n),...propias().filter(c=>c.w&&busca(c.w,[n]).length).map(c=>c.k)];
+let MC=null,MW=null;const olvida=()=>{MC=MW=null};
+function mapaCats(){if(MC)return MC;const u={},m={};for(const w in S.raw)for(let i=0;i<5;i++)for(const h of ['comida','cena'])for(const x of [].concat(((S.raw[w].days||{})[i]||{})[h]||[]))if(x&&x.nombre){const k=kd(x.nombre);(u[k]=u[k]||{})[h]=(u[k][h]||0)+1}
+ const G=catg();for(const t of S.platos){const k=kd(t),T=S.tag[k]||[];if(!T.length){m[k]=auto(t);continue}let c=G.filter(x=>T.includes(x[2])).map(x=>x[0]);if(!T.includes('fijo')||!c.length)c=[...clasifica(t,T.filter(x=>x!=='fijo'),u[k]),...c.filter(x=>S.cats[x])];m[k]=c}return MC=m}
+const catsDe=t=>mapaCats()[kd(t)]||auto(t);
+const extras=t=>{const d=lee(t),c=cats(d),e=[];if(c.has('pescado'))e.push('azul');for(const x of ['legumbre','verdura'])if(c.has(x))e.push(x);if(['pescado','carne','huevo','legumbre'].some(x=>c.has(x)))e.push('proteina');return e};
+const etiq=(T,c)=>{const G=catg();return [...T.filter(x=>!HUECO.includes(x)&&!S.cats[x]),...G.filter(x=>c.includes(x[0])).map(x=>x[2]),'fijo']};
+const ponCats=(t,c)=>{const k=kd(t);S.tag[k]=etiq(S.tag[k]||extras(t),c);olvida()};
+const esSand=t=>{const T=S.tag[kd(t)]||[];return /^s[aá]ndwich/i.test(t)||(T.includes('sandwich')&&!T.some(x=>/^(comida|cena)/.test(x)))};
+/* ---- buscar: por nombre, ingrediente o tipo, sin acentos y en singular o plural ---- */
+const TIPOP=[['pasta',/pasta|macarron|espagueti|tallarin|lasana|canelon|fideu|gnoc|noqui/],['arroz',/arroz|paella|risotto|sushi|poke/],['legumbre',/lenteja|garbanzo|alubia|judias (blancas|pintas)|hummus|cocido|fabada|potaje/],['pescado',/lubina|merluza|dorada|salmon|atun|bonito|sardina|caballa|melva|ventresca|bacalao|trucha|sepia|calamar|pulpo|gamba|langostino|marisco|vieira|sushi|pescado|boqueron|anchoa/],['carne',/pollo|pavo|ternera|cerdo|lomo|solomillo|burg|hamburguesa|carne|codillo|sajonia|cordero|carrillera|entrecot|alitas|muslo|jamon|lacon/],['huevo',/huevo|tortilla|revuelto/],['verdura',/judias verdes|calabacin|espinaca|pimiento|cebolla|tomate|rucula|zanahoria|brocoli|coliflor|alcachofa|berenjena|champinon|seta|puerro|calabaza|esparrago|ensalada|pisto|gazpacho|menestra|verdura|acelga/]];
+const texto=n=>norm(n+' '+(S.det[kd(n)]||'')),tiposDe=n=>{const t=texto(n).replace(/tortillas? de (trigo|maiz)/g,'');return TIPOP.filter(x=>x[1].test(t)).map(x=>x[0])};
+const sing=x=>x.length>4?x.replace(/([^aeiou])es$|s$/,'$1'):x,VACIAS=/^(de|del|con|y|e|a|al|la|el|los|las|en)$/;
+const busca=(q,L)=>{const w=norm(q).split(/\s+/).filter(x=>x&&!VACIAS.test(x)).map(sing);return w.length?L.filter(n=>{const p=(texto(n)+' '+tiposDe(n).join(' ')).split(/[\s,.]+/);return w.every(x=>p.some(y=>y.startsWith(x)))}):[]};
+/* ---- ¿son el mismo plato? mismas palabras sin contar «con», «y», plurales, acentos ni orden, o con una letra cambiada ---- */
+const IGUAL={bocadillo:'bocata',hamburguesa:'burguer',burger:'burguer',espaguetti:'espagueti',spaguetti:'espagueti'};
+const palabras=n=>[...new Set(norm(n).split(/[^a-z0-9]+/).filter(x=>x&&!VACIAS.test(x)).map(sing).map(x=>IGUAL[x]||x))].sort();
+const unaLetra=(a,b)=>{if(a===b)return true;if(Math.min(a.length,b.length)<5||Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;return a.slice(i+1)===b.slice(i+1)||a.slice(i+1)===b.slice(i)||a.slice(i)===b.slice(i+1)};
+const mismas=(x,y)=>{if(!x.length||x.length!==y.length)return false;const q=[...y];return x.every(w=>{const i=q.findIndex(z=>unaLetra(w,z));return i>=0&&(q.splice(i,1),true)})};
+const parecidos=(a,b)=>mismas(palabras(a),palabras(b)),par=(a,b)=>[norm(a),norm(b)].sort().join('+').replace(/\|/g,' ');
+function pareja(){const L=S.platos;if(!MW){MW=[];const W=L.map(palabras);for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++)if(mismas(W[i],W[j]))MW.push([L[i],L[j]])}return MW.find(([a,b])=>!S.dis[par(a,b)])}
+/* quitar por identificador: dos platos casi iguales comparten clave y por nombre no se sabría cuál */
+function quitaPlato(t){const i=S.platos.indexOf(t);if(i<0)return;S.platos.splice(i,1);const id=(S.idn[t]||[]).pop();if(id)S.borra.push(id);olvida()}
+/* ---- sugerencias: la app no puede inventar platos; salen de esta lista. Para ampliarla, añadir aquí ---- */
+const IDEAS={
+comida:['Lentejas con calabaza y espinacas','Pasta con atún y tomate','Garbanzos con espinacas y huevo','Arroz con ternera y brócoli','Alubias blancas con verduras','Quinoa con pollo y aguacate','Cuscús con garbanzos y calabacín','Macarrones con salmón y espinacas','Arroz con sepia y guisantes','Garbanzos con bacalao','Macarrones con chorizo y tomate'],
+cena:['Dorada con patata y tomate','Revuelto de champiñones y espárragos','Crema de calabacín con huevo','Pechuga de pollo con pisto','Bacalao con tomate','Sepia con judías verdes','Ensalada de tomate, atún y aguacate','Salmón con brócoli','Berenjena con carne picada','Tortilla de champiñones'],
+comidaF:['Paella de pollo y verduras','Lasaña de carne','Canelones de espinacas y queso','Pollo asado con patatas','Risotto de champiñones','Fideuá de sepia','Carrilleras con puré','Lasaña de verduras','Espaguetis a la boloñesa','Espaguetis con salsa Alfredo','Tallarines con gambas y ajo','Cocido','Gnochis con tomate y queso'],
+cenaF:['Tacos de ternera y aguacate','Quesadillas de pollo','Huevos rotos con jamón','Croquetas con ensalada','Nachos con carne y queso','Pizza casera de atún','Poke de salmón','Tabla de quesos y embutido','Fajitas de ternera y pimiento','Pizza casera de champiñones'],
+bocata:['Bocata de tortilla de patatas','Bocata de atún, tomate y huevo','Bocata de pavo, queso y pimientos','Bocata de calamares','Bocata de pollo y queso brie','Bocata de jamón y tomate','Bocata de lomo y pimientos','Bocata de caballa y pimiento asado','Bocata de ternera y cebolla'],
+sandwich:['Sándwich de pollo, tomate y rúcula','Sándwich de salmón y queso crema','Sándwich de huevo y atún','Sándwich de pavo, queso y aguacate','Sándwich de hummus y zanahoria','Sándwich de bonito y tomate','Sándwich vegetal con huevo','Sándwich de queso brie y rúcula'],
+premium:['Entrecot con patatas','Pulpo con patata','Carrilleras al horno','Arroz con langostinos','Cordero asado','Gambas al ajillo','Risotto de setas y gambas','Solomillo de ternera al roquefort','Vieiras gratinadas','Paella de marisco']};
+const ideas=k=>IDEAS[k]||(c=>c&&c.w?busca(c.w,Object.values(IDEAS).flat()):[])(propias().find(c=>c.k===k));
+/* ---- pantalla Platos ---- */
+const P={txt:'',ab:'',pl:'',idea:{},vis:{},pr:null,nc:null},cola=[];
+const otraIdea=k=>{const L=ideas(k).filter(n=>!S.platos.some(x=>parecidos(x,n)));if(!L.length)return '';const i=(P.vis[k]=(P.vis[k]??-1)+1);return L[i%L.length]};
+const bp=(ac,v,txt,cl='btn',mas='')=>`<button type="button" class="${cl}" id="b-${ac}-${esc(norm(v).replace(/[^a-z0-9]+/g,'-'))}" data-pl="${ac}" data-v="${esc(v)}" ${mas}>${esc(txt)}</button>`;
+const chipsCat=(ac,c)=>`<div class="chips">${catg().map(([k,l])=>bp(ac,k,l,'',`aria-pressed="${c.includes(k)}"`)).join('')}</div>`;
+function pregunta(q){if(q.igual)return `<h2>«${esc(q.n)}» se parece a «${esc(cap(q.igual))}», que ya tenéis. ¿Es el mismo?</h2><div class="row">${bp('mismo','','Sí, es el mismo','btn p')}${bp('otro','','No, es distinto')}</div>`;const t=tiposDe(q.n);return `<h2>¿Dónde pongo «${esc(q.n)}»?</h2><p class="note">${t.length?'Lleva '+t.join(', ')+'. ':''}Te marco lo que creo. Cámbialo si no es así.</p>${chipsCat('pr',q.c)}<div class="row">${bp('guarda','','Guardar','btn p')}${q.dlg?'':bp('cancela','','Cancelar')}</div>`}
+const cumple=()=>{const c=P.nc,s=slug(c.n);return S.platos.filter(t=>(S.tag[kd(t)]||[]).includes(s)||(c.w.trim()&&busca(c.w,[t]).length))};
+const slug=n=>norm(n).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function salen(){const L=cumple();return L.length?`<p class="note">${L.length===1?'Entra este plato':`Entran estos ${L.length} platos`}. Desmarca los que no.</p><div class="chips">${L.map(t=>bp('sale',t,cap(t),'',`aria-pressed="${!P.nc.f.includes(t)}"`)).join('')}</div>`:P.nc.w.trim()?'<p class="note">Ahora no hay ninguno así. Entrarán los que añadáis.</p>':''}
+function cuerpo(){const q=P.txt.trim();if(P.pr&&!P.pr.dlg)return `<section class="idea">${pregunta(P.pr)}</section>`;
+ const orden=L=>[...L].sort((a,b)=>norm(a)<norm(b)?-1:1);
+ if(q){const R=orden(busca(q,S.platos));return `<p class="note" style="margin-top:8px">${R.length?R.length+(R.length===1?' plato':' platos'):'No tenéis ninguno así. Puedes añadirlo.'}</p><ul class="res">${R.map(t=>`<li>${esc(cap(t))}<span class="note">${esc(listaCat(catsDe(t)))}</span></li>`).join('')}</ul>`}
+ const d=pareja(),rep=d?`<section class="idea"><h2>¿Son el mismo plato?</h2>${d.map((t,i)=>`<div class="dos"><div><b>${esc(cap(t))}</b><span class="note">${esc(S.det[kd(t)]&&kd(d[0])!==kd(d[1])?S.det[kd(t)]:listaCat(catsDe(t)))}</span></div>${bp('deja',String(i),'Dejar este','btn p')}</div>`).join('')}<div class="row">${bp('distintos','','Son distintos')}</div></section>`:'';
+ const cat=([k,l])=>{const L=orden(S.platos.filter(t=>catsDe(t).includes(k))),ab=P.ab===k;return `<section class="cat"><div class="cab"><h3>${bp('abre',k,l,'abre',`aria-expanded="${ab}" data-n="${L.length}"`)}</h3>${bp('sugiere',k,'Sugerir','btn',`aria-label="Sugerir para ${esc(l)}"`)}</div>${k in P.idea?`<div class="idea">${P.idea[k]?`<h2>${esc(P.idea[k])}</h2><div class="row">${bp('toma',k,'Añadir','btn p')}${bp('sugiere',k,'Otra')}${bp('cierra',k,'Cerrar')}</div>`:`<p>No tengo más sugerencias aquí. Pedídselas a Claude.</p><div class="row" style="margin-top:8px">${bp('cierra',k,'Cerrar')}</div>`}</div>`:''}${ab?`<ul>${L.map(t=>`<li>${bp('plato',t,cap(t),'pl',`aria-expanded="${P.pl===t}"`)}${P.pl===t?`<div class="mas"><span class="note">Si no va aquí, cámbialo:</span>${chipsCat('cambia',catsDe(t))}${bp('quita',t,'Quitar plato','btn x')}</div>`:''}</li>`).join('')}</ul>${S.cats[k]?bp('qcat',k,'Quitar categoría','btn x'):''}`:''}</section>`};
+ const nc=P.nc?`<section class="idea"><h2>Categoría nueva</h2><label for="cn">Nombre</label><input type="text" id="cn" autocomplete="off" placeholder="Cenas rápidas" value="${esc(P.nc.n)}"><label for="cw">Que entren solos los platos con… (opcional)</label><input type="text" id="cw" autocomplete="off" placeholder="tortilla" value="${esc(P.nc.w)}"><div id="sal">${salen()}</div><div class="row">${bp('crea','','Crear','btn p')}${bp('nocrea','','Cancelar')}</div></section>`:`<div class="row" style="margin-top:18px">${bp('nueva','','Añadir categoría')}</div>`;
+ return (rep||raros())+`<div class="cats">${catg().map(cat).join('')}</div>${nc}<p class="note" style="margin-top:18px">${S.platos.length} platos y ${todas()} combinaciones posibles al generar la semana.</p>`}
+function repinta(id){if(P.pr&&P.pr.dlg){$('#dlg').innerHTML=pregunta(P.pr)}else if($('#pb')){$('#pb').innerHTML=cuerpo();const q=P.txt.trim();$('#crea').hidden=!q||!!P.pr||tiene(q);enlaza()}if(id){const e=document.getElementById(id);if(e)e.focus({preventScroll:true})}}
+function enlaza(){const n=$('#cn'),w=$('#cw');if(!n)return;n.oninput=()=>{P.nc.n=n.value;if(!P.nc.t){P.nc.w=norm(n.value).split(/\s+/).find(x=>x.length>3&&busca(x,S.platos).length)||'';w.value=P.nc.w}P.nc.f=[];$('#sal').innerHTML=salen()};w.oninput=()=>{P.nc.w=w.value;P.nc.t=1;P.nc.f=[];$('#sal').innerHTML=salen()}}
+const alterna=(L,x)=>L.includes(x)?L.filter(y=>y!==x):[...L,x];
+/* platos nuevos escritos en la semana: ya están guardados; se pregunta al cerrar la ficha */
+function pregCola(){if(!cola.length||$('#dlg').open)return;const q=cola.shift();if(!S.platos.includes(q.n))return pregCola();P.pr={...q,dlg:1,c:catsDe(q.n),igual:S.platos.find(x=>x!==q.n&&parecidos(x,q.n)&&!S.dis[par(x,q.n)])||''};E=null;repinta();$('#dlg').showModal()}
+function acaba(){const d=P.pr&&P.pr.dlg;P.pr=null;if(d)$('#dlg').close();else P.txt='';pinta();if(d)setTimeout(pregCola)}
+function accion(ac,v,b){const a=foto(),hecho=(t,id)=>{olvida();guarda();repinta(id);if(t)avisa(t,a)},q=P.pr;
+ if(ac==='abre'){P.ab=P.ab===v?'':v;P.pl='';repinta(b.id)}
+ else if(ac==='sugiere'){P.idea[v]=otraIdea(v);repinta(b.id)}
+ else if(ac==='cierra'){delete P.idea[v];repinta('b-sugiere-'+norm(v))}
+ else if(ac==='toma'){const n=P.idea[v],c=ordena([...auto(n),v]);S.platos.push(n);ponCats(n,c);P.vis[v]--;P.idea[v]=otraIdea(v);hecho('Añadido a '+listaCat(c),b.id)}
+ else if(ac==='plato'){P.pl=P.pl===v?'':v;repinta(b.id)}
+ else if(ac==='cambia'){const t=P.pl,c=ordena(alterna(catsDe(t),v));if(!c.length)return avisa('Tiene que estar en alguna categoría');ponCats(t,c);if(!c.includes(P.ab))P.pl='';hecho('Ahora está en '+listaCat(c),b.id)}
+ else if(ac==='quita'){quitaPlato(v);P.pl='';hecho('Quitado: '+v)}
+ else if(ac==='deja'){const d=pareja();if(!d)return;const t=d[+v],o=d[1-v],c=ordena([...catsDe(t),...catsDe(o)]);quitaPlato(o);if(!S.platos.includes(t))S.platos.push(t);ponCats(t,c);hecho('Se queda '+cap(t))}
+ else if(ac==='distintos'){const d=pareja();if(!d)return;S.dis[par(...d)]='1';hecho('No volveré a preguntarlo')}
+ else if(ac==='pr'){q.c=ordena(alterna(q.c,v));repinta(b.id)}
+ else if(ac==='guarda'){if(!q.c.length)return avisa('Marca alguna categoría');if(!q.dlg)S.platos.push(q.n);S.no=S.no.filter(x=>x!==norm(q.n));ponCats(q.n,q.c);guarda();acaba();avisa('Guardado en '+listaCat(q.c),a)}
+ else if(ac==='cancela'){P.pr=null;repinta();$('#nuevo').focus()}
+ else if(ac==='mismo'){if(q.dlg){quitaPlato(q.n);const x=get(q.f,q.h);if(x&&x.t===q.n)pon(q.f,q.h,cap(q.igual),1);guarda()}acaba();avisa('Se queda '+cap(q.igual),q.dlg?a:null)}
+ else if(ac==='otro'){S.dis[par(q.n,q.igual)]='1';q.igual='';guarda();repinta()}
+ else if(ac==='nueva'){P.nc={n:'',w:'',f:[]};repinta('cn')}
+ else if(ac==='nocrea'){P.nc=null;repinta()}
+ else if(ac==='sale'){P.nc.f=alterna(P.nc.f,v);$('#sal').innerHTML=salen();const e=document.getElementById(b.id);if(e)e.focus({preventScroll:true})}
+ else if(ac==='crea'){const n=P.nc.n.trim().replace(/[=|]/g,' '),s=slug(n);if(!s)return avisa('Ponle un nombre');if(HUECO.includes(s)||catg().some(c=>c[0]===s||norm(c[1])===norm(n)))return avisa('Esa categoría ya existe');
+  const L=cumple(),D=L.map(t=>[t,catsDe(t),!P.nc.f.includes(t)]);S.cats[s]=n+(P.nc.w.trim()?'='+P.nc.w.trim().replace(/[=|]/g,' '):'');
+  for(const [t,c,si] of D){const k=kd(t),T=S.tag[k]||etiq(extras(t),c);S.tag[k]=si?[...new Set([...T,s])]:T.filter(x=>x!==s)}P.nc=null;P.ab=s;hecho('Categoría creada','b-abre-'+s)}
+ else if(ac==='qcat'){delete S.cats[v];delete P.idea[v];P.ab=P.pl='';hecho('Categoría quitada. Los platos siguen')}}
 /* ---- combinar: solo cambia pescado por pescado, verdura por verdura... entre lo que ya habéis escrito ---- */
-const libro=()=>S.platos.map(lee);
+const libro=()=>S.platos.filter(t=>!esSand(t)).map(lee);
 function opciones(d,i,L=libro()){const yo=d.parts[i],c=catOf(yo),o=new Map();
  for(const x of L){if(x.kind!==d.kind||(d.kind==='pan'&&x.main!==d.main))continue;const mismo=norm(x.main)===norm(d.main);if(!mismo&&(!c||x.cat!==d.cat))continue;
   for(const p of x.parts){const n=norm(p);if(catOf(p)===c&&!d.parts.some(q=>norm(q)===n)&&!o.has(n))o.set(n,p)}}return [...o.values()]}
@@ -197,8 +304,7 @@ semana(){const D=semana(sem),h=iso(hoy()),w=hoy().getDay(),n=sem===0?'Esta seman
 cole(){const h=hoy(),m=mes||(mes=new Date(h.getFullYear(),h.getMonth(),1)),y=m.getFullYear(),mm=m.getMonth(),fin=new Date(y,mm+1,0).getDate();let c='',w1=(new Date(y,mm,1).getDay()+6)%7;c+='<i></i>'.repeat(w1<5?w1:0);let hay=0;
  for(let i=1;i<=fin;i++){const d=new Date(y,mm,i),f=iso(d);if(!(d.getDay()%6))continue;const t=cole(f);if(t)hay++;c+=`<button data-r="${f}" class="${f===iso(h)?'hoy ':''}${f===diaR?'sel':''}"><small>${i}</small>${resumen(t).map(([p,k])=>`<span class="k-${k}">${esc(p)}</span>`).join('')}</button>`}
  return `<div class="band hero"><div class="in wk"><button id="mant" aria-label="Mes anterior">‹</button><div><h1>${cap(m.toLocaleDateString('es-ES',{month:'long'}))} ${y}</h1><p>Menú R</p></div><button id="msig" aria-label="Mes siguiente">›</button></div></div><div class="band tabla"><div class="in"><div class="cal"><b>L</b><b>M</b><b>X</b><b>J</b><b>V</b>${c}</div><div id="det">${detalle()}</div>${hay?'':'<p style="margin:16px 0 0">Este mes aún no está. Pásale la foto a Claude y lo añade.</p>'}</div></div>${analisis(y,mm,fin)}`},
-platos(){const g={};S.platos.forEach((t,i)=>{const d=lee(t),c=d.kind==='pan'?'pan':d.cat||'otros';((g[c]=g[c]||{})[norm(d.main)]=g[c][norm(d.main)]||{n:d.main,l:[]}).l.push([t,i,d])});
- return `<div class="band hero"><div class="in"><h1 style="margin:0">Platos</h1></div></div><div class="band"><div class="in"><form id="alta"><label for="nuevo">Escribe un plato tal cual</label><div class="row"><input type="text" id="nuevo" style="flex:1 1 240px" autocomplete="off" placeholder="Lubina con acelgas"><button class="btn p">Añadir</button></div><p class="note" id="ent" style="min-height:26px;margin-top:8px"></p></form><p><b>${S.platos.length} platos</b> escritos, <b>${todas()} combinaciones</b> posibles.</p>${raros()}${Object.keys(NOM).filter(c=>g[c]).map(c=>`<div class="grp"><h3>${NOM[c]}</h3>${Object.values(g[c]).map(m=>`<details><summary><b>${esc(m.n)}</b> <span>${esc([...new Set(m.l.flatMap(x=>x[2].parts))].join(', '))}</span></summary>${m.l.map(x=>`<div class="li"><span>${esc(x[0])}</span><button data-q="${x[1]}" aria-label="Quitar ${esc(x[0])}">Quitar</button></div>`).join('')}</details>`).join('')}</div>`).join('')}<div class="row foot"><button class="btn" id="aj">Conexión con Drive</button><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit" href="antigua.html">Versión anterior</a></div></div></div>`}};
+platos(){return `<div class="band hero"><div class="in"><h1 style="margin:0">Platos</h1></div></div><div class="band"><div class="in"><form id="alta"><label for="nuevo">Busca un plato o escribe uno nuevo</label><div class="row"><input type="text" id="nuevo" style="flex:1 1 220px;width:auto" autocomplete="off" placeholder="Arroz, pasta, lubina…" value="${esc(P.txt)}"><button class="btn p" id="crea" ${!P.txt.trim()||P.pr||tiene(P.txt)?'hidden':''}>Añadir</button></div></form><div id="pb">${cuerpo()}</div><div class="row foot"><button class="btn" id="aj">Conexión con Drive</button><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit" href="antigua.html">Versión anterior</a></div></div></div>`}};
 const PAL=new RegExp('\\b('+CAT.pescado.split(' ').concat(CAT.carne.split(' '),['lenteja','garbanzo','alubia','judias blancas','judias pintas','fabada','huevo','tortilla','arroz','pasta','macarron','espagueti','tallarin','lasana','fideo','pizza','sopa','crema','pure','patata']).join('|')+')\\w*');
 function resumen(t){const o=[];for(const x of String(t||'').split(/[,;.\/+]/)){if(/^\s*ensalada/i.test(x))continue;const n=norm(x),m=PAL.exec(n);if(!m)continue;const y=x.trim(),w=y.slice(m.index,m.index+m[0].length),c=catOf(w);if(!o.some(q=>norm(q[0])===norm(w)))o.push([cap(w),c||'verdura'])}return o.length?o.slice(0,2):t?[[cap(String(t).split(/[,;.]/)[0]).slice(0,22),'verdura']]:[]}
 function detalle(){if(!diaR)return '';const d=new Date(diaR+'T12:00'),t=cole(diaR),c=(get(diaR,'cena')||{}).t,k=choca(c,t);return `<section class="raro"><h3>${cap(dia(d))} ${d.getDate()}</h3><form id="fr"><label for="txr" class="note">En el cole</label><textarea id="txr" rows="2" placeholder="Lentejas, merluza, fruta">${esc(t)}</textarea><div class="row" style="margin-top:8px"><span style="flex:1">${c?`Cena en casa: <b>${esc(c)}</b>${k?`<em>Se repite: ${esc(k)}</em>`:''}`:''}</span><button class="btn p">Guardar</button></div></form></section>`}
@@ -213,7 +319,7 @@ function raros(){const q=new Set();libro().forEach(d=>{if(d.kind!=='pan'&&!conoc
 function informe(){const r=evalua(sem);if(!r.n)return '';const [p,h,g,fi]=r.m,k=p*4+h*4+g*9||1,pc=[p*4,h*4,g*9].map(x=>Math.round(x/k*100)),N=['Proteína','Hidratos','Grasa'];
  const falta=META.filter(m=>!m[3]&&r.r[m[0]]<m[2]),pas=META.filter(m=>m[3]&&r.r[m[0]]>m[2]),ok=!falta.length&&!pas.length&&!r.sin.length;
  return `<div class="band ev"><div class="in"><h2>${ok?'Semana equilibrada':falta.length?'Falta '+falta.map(m=>m[1].toLowerCase()).join(' y '):pas.length?'Mucho embutido y queso':'Falta proteína algún día'}</h2><div class="cols"><div><h3>Raciones</h3>${META.map(([c,n,m,mx])=>{const v=r.r[c],b=mx?v<=m:v>=m;return `<div class="ra"><span>${n}</span><b class="${b?'':'mal'}">${v} <i>${mx?'máximo':'de'} ${m}</i></b>${b||mx||sem<0?'':`<button class="btn" data-mete="${c}">Añadir</button>`}</div>`}).join('')}${r.sin.length?`<p class="note" style="margin-top:8px">Poca proteína: ${r.sin.join(', ')}.</p>`:''}</div><div><h3>Macros</h3><div class="bar">${pc.map((x,i)=>`<i class="m${i}" style="width:${x}%"></i>`).join('')}</div>${N.map((n,i)=>`<div class="ra"><span><i class="dot m${i}"></i>${n}</span><b>${pc[i]} % <i>${Math.round(r.m[i]/7)} g al día</i></b></div>`).join('')}<div class="ra"><span>Fibra</span><b><i>${Math.round(fi/7)} g al día</i></b></div></div><div><h3>Nutrientes</h3>${FUE.map((f,i)=>`<div class="ra"><span>${f[0]}</span><b class="${r.f[i]?'':'mal'}">${r.f[i]} <i>${r.f[i]===1?'comida':'comidas'}</i></b></div>`).join('')}</div></div><p class="note" style="margin-top:14px">Cálculo aproximado por persona, con raciones normales. No cuenta desayunos, pan aparte ni picoteo.</p></div></div>`}
-function pinta(){setTimeout(estado);for(const v in V){const b=$('#t-'+v);v===vista?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}$('#app').innerHTML=V[vista]();if(vista==='platos')$('#nuevo').oninput=e=>{const t=e.target.value.trim(),d=t&&lee(t);$('#ent').textContent=!d?'':[d.main,...d.parts].map((p,i)=>p+(!i&&d.kind==='pan'?'':catOf(p)?' ('+NOM[catOf(p)].toLowerCase()+')':'')).join(' + ')}}
+function pinta(){setTimeout(estado);for(const v in V){const b=$('#t-'+v);v===vista?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}$('#app').innerHTML=V[vista]();if(vista==='platos'){$('#nuevo').oninput=e=>{P.txt=e.target.value;P.pr=null;repinta()};enlaza()}}
 let tt,antes;function avisa(t,des){clearTimeout(tt);antes=des;const e=$('#toast');e.innerHTML=`<span>${esc(t)}</span>${des?'<button id="des">Deshacer</button>':'<i style="width:12px"></i>'}`;e.hidden=false;tt=setTimeout(()=>e.hidden=true,6000)}
 const foto=()=>JSON.stringify(S);
 /* ---- cambiar una comida ---- */
@@ -224,10 +330,10 @@ function ficha(){const c=get(E.f,E.h)||{t:''},d=c.t?lee(c.t):null,L=libro();
  const bl=(q,o,i)=>o.length?`<section><b>En vez de ${esc(low(q))}</b><div class="chips">${o.slice(0,7).map(p=>`<button data-i="${i}" data-p="${esc(p)}">${esc(cap(p))}</button>`).join('')}</div></section>`:'';
  $('#dlg').innerHTML=`<h2>${NH[E.h]} del ${dia(E.d)}</h2><form id="fe"><label for="que">Escribe lo que quieras</label><input type="text" id="que" autocomplete="off" enterkeyhint="next" value="${esc(c.t)}"><div class="sug" id="sug"></div></form>${mac(c.t)}${E.h==='cena'&&cole(E.f)?`<p class="note" style="margin-top:6px">R come en el cole: ${esc(cole(E.f))}</p>`:''}<div id="cam">${d&&conoce(d)?bl(d.main,mains(d,L),-1)+d.parts.map((p,i)=>bl(p,opciones(d,i,L),i)).join(''):''}${c.t&&!tiene(c.t)&&conoce(d)?`<section class="row"><span class="note">Mezcla nueva de la app.</span><button class="btn x" id="nunca">No proponer más</button></section>`:''}</div><div class="row foot"><button class="btn" id="azar">Otro al azar</button><button class="btn" id="mover">Mover a otro día</button><button class="btn" id="vacia">Vaciar</button><button class="btn" id="listo" style="margin-left:auto">Listo</button><button class="btn p" id="sigue" style="margin-left:0">Siguiente</button></div>`;
  E.t=c.t;$('#que').oninput=e=>{pon(E.f,E.h,e.target.value.trim(),1);guarda();const n=norm(e.target.value);$('#cam').hidden=true;if($('#mac'))$('#mac').hidden=true;$('#sug').innerHTML=n.length<2?'':S.platos.filter(p=>norm(p).includes(n)&&norm(p)!==n).slice(0,5).map(p=>`<button type="button" data-s="${esc(p)}">${esc(p)}</button>`).join('')}}
-function cierra(){const q=$('#que'),c=get(E.f,E.h)||{t:''},t=q?q.value.trim():c.t;let nuevo=false;if(t!==E.t){const v=t&&conoce(lee(t))?canon(t):cap(t);pon(E.f,E.h,v,1);nuevo=aprende(t)}guarda();const a=E.foto,cambio=a!==foto();$('#dlg').close();pinta();if(cambio)avisa(nuevo?'Guardado. Plato nuevo aprendido':'Guardado',a)}
-function siguiente(){const {d,h}=E,n=h==='comida'?[d,'cena']:[mas(d,1),'comida'],fin=h==='cena'&&d.getDay()===5;cierra();if(!fin){abre(iso(n[0]),n[1]);const q=$('#que');q.focus();q.select()}}
-$('#dlg').addEventListener('cancel',e=>{if(E){e.preventDefault();cierra()}});
-$('#dlg').addEventListener('click',e=>{const b=e.target.closest('button');if(e.target===$('#dlg')&&E&&!e.target.closest('form')){const r=$('#dlg').getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)cierra();return}if(!b)return;const D=b.dataset;
+function cierra(seguir){const q=$('#que'),c=get(E.f,E.h)||{t:''},t=q?q.value.trim():c.t;let nuevo=false;if(t!==E.t){const v=t&&conoce(lee(t))?canon(t):cap(t);pon(E.f,E.h,v,1);nuevo=aprende(t);if(nuevo)cola.push({n:S.platos[S.platos.length-1],f:E.f,h:E.h})}guarda();const a=E.foto,cambio=a!==foto();$('#dlg').close();pinta();if(cambio)avisa(nuevo?'Guardado. Plato nuevo aprendido':'Guardado',a);if(!seguir)setTimeout(pregCola)}
+function siguiente(){const {d,h}=E,n=h==='comida'?[d,'cena']:[mas(d,1),'comida'],fin=h==='cena'&&d.getDay()===5;cierra(!fin);if(!fin){abre(iso(n[0]),n[1]);const q=$('#que');q.focus();q.select()}}
+$('#dlg').addEventListener('cancel',e=>{if(P.pr&&P.pr.dlg){e.preventDefault();acaba()}else if(E){e.preventDefault();cierra()}});
+$('#dlg').addEventListener('click',e=>{const b=e.target.closest('button');if(e.target===$('#dlg')&&E&&!e.target.closest('form')){const r=$('#dlg').getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)cierra();return}if(!b)return;const D=b.dataset;if(D.pl)return accion(D.pl,D.v,b);
  if(D.s){$('#que').value=D.s;cierra()}
  else if(D.p){const d=lee(get(E.f,E.h).t);pon(E.f,E.h,une(+D.i<0?{...d,main:cap(D.p)}:con(d,+D.i,D.p)),1);guarda();ficha()}
  else if(b.id==='azar'){pon(E.f,E.h,propone(E.d,E.h));guarda();ficha()}
@@ -242,7 +348,7 @@ $('#dlg').addEventListener('click',e=>{const b=e.target.closest('button');if(e.t
  });
 $('#dlg').addEventListener('submit',e=>{e.preventDefault();siguiente()});
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;vista=b.id.slice(2);cambia=null;if(vista==='semana')sem=0;pinta();scrollTo(0,0)};
-$('#app').onclick=e=>{if(Date.now()-nc<350)return;const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+$('#app').onclick=e=>{if(Date.now()-nc<350)return;const b=e.target.closest('button');if(!b)return;const D=b.dataset;if(D.pl)return accion(D.pl,D.v,b);
  if(D.f){if(cambia){const a=foto(),x=cambia,A=get(x.f,x.h)||{t:''},B=get(D.f,D.h)||{t:''};pon(x.f,x.h,B.t,1);pon(D.f,D.h,A.t,1);cambia=null;guarda();pinta();avisa('Intercambiadas',a)}else abre(D.f,D.h)}
  else if(b.id==='nocambia'){cambia=null;pinta()}
  else if(D.r){diaR=diaR===D.r?null:D.r;pinta()}
@@ -252,10 +358,9 @@ $('#app').onclick=e=>{if(Date.now()-nc<350)return;const b=e.target.closest('butt
  else if(b.id==='otra'){const a=foto();rellena(sem,b.textContent!=='Rellenar huecos');pinta();avisa('Semana generada',a)}
  else if(b.id==='limpia'){const a=foto();for(const d of semana(sem))S.plan[iso(d)]={};guarda();pinta();avisa('Semana vaciada',a)}
  else if(D.ing){S.ing[norm(D.ing)]=D.c;guarda();pinta();avisa('Aprendido')}
- else if(D.mete){const a=foto(),t=mete(D.mete,sem);guarda();pinta();avisa(t||'No hay hueco libre: escribe más platos o cambia uno a mano',t?a:null)}
- else if(D.q){const a=foto(),[t]=S.platos.splice(+D.q,1);guarda();pinta();avisa('Quitado: '+t,a)}};
+ else if(D.mete){const a=foto(),t=mete(D.mete,sem);guarda();pinta();avisa(t||'No hay hueco libre: escribe más platos o cambia uno a mano',t?a:null)}};
 
-$('#app').onsubmit=e=>{e.preventDefault();if(e.target.id==='fr'){const a=foto(),t=$('#txr').value.trim();if(t)S.cole[diaR]=t;else delete S.cole[diaR];guarda();diaR=null;pinta();avisa('Guardado',a);return}const t=$('#nuevo').value.trim();if(!t)return;const a=foto(),ya=tiene(une(lee(t)));if(!ya&&!aprende(t)){S.platos.push(cap(t))}guarda();pinta();avisa(ya?'Ese plato ya estaba':'Añadido',ya?null:a);$('#nuevo').focus()};
+$('#app').onsubmit=e=>{e.preventDefault();if(e.target.id==='fr'){const a=foto(),t=$('#txr').value.trim();if(t)S.cole[diaR]=t;else delete S.cole[diaR];guarda();diaR=null;pinta();avisa('Guardado',a);return}const t=$('#nuevo').value.trim();if(!t||P.pr)return;const n=conoce(lee(t))?canon(t):cap(t);if(tiene(n)){avisa('Ese plato ya estaba');return}P.pr={n,c:auto(n),igual:S.platos.find(x=>parecidos(x,n)&&!S.dis[par(x,n)])||''};repinta()};
 let ar=null,nc=0;
 const cas=(x,y)=>{const e=document.elementFromPoint(x,y);return e&&e.closest('td button')};
 function coge(b,x,y){const t=(get(b.dataset.f,b.dataset.h)||{}).t;if(!t)return;ar.on=true;b.classList.add('sel');const g=ar.g=document.createElement('div');g.className='fan';g.textContent=t;document.body.append(g);if(navigator.vibrate)try{navigator.vibrate(25)}catch(e){}lleva(x,y)}
@@ -269,10 +374,10 @@ addEventListener('touchstart',e=>{suelta(false);if(e.touches.length===1)ini(e,e.
 addEventListener('touchmove',e=>{if(!ar)return;const t=e.touches[0];if(ar.on){e.preventDefault();lleva(t.clientX,t.clientY)}else if(Math.hypot(t.clientX-ar.x,t.clientY-ar.y)>9)suelta(false)},{passive:false});
 addEventListener('touchend',e=>{if(ar&&ar.on)e.preventDefault();suelta(true)},{passive:false});addEventListener('touchcancel',()=>suelta(false));
 addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('td button')&&matchMedia('(pointer:coarse)').matches)e.preventDefault()});
-$('#toast').onclick=e=>{if(e.target.id==='des'&&antes){S=JSON.parse(antes);guarda();pinta();$('#toast').hidden=true}};
+$('#toast').onclick=e=>{if(e.target.id==='des'&&antes){S=JSON.parse(antes);const vivos=Object.values(S.idn).flat();for(const id in idas)if(vivos.includes(id)&&!S.vuelve.some(x=>x.id===id))S.vuelve.push(idas[id]);guarda();pinta();$('#toast').hidden=true}};
 pinta();sinc();traeCole();
 if(!url)setTimeout(ajustes,300);
 addEventListener('online',sinc);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sinc()});setInterval(()=>{if(!document.hidden&&!$('#dlg').open)sinc()},60000);
-window.__t={lee,une,catOf,S:()=>S,evalua,sinc,choca};
+window.__t={lee,une,catOf,S:()=>S,evalua,sinc,choca,catsDe,busca,pareja,propone};
 }</script>
 </body></html>
