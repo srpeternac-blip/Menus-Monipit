@@ -5,49 +5,79 @@
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fredoka:wght@700&family=Gabarito:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#170b2a);--ink:light-dark(#2a1050,#f3ecff);--soft:light-dark(#6a5a88,#b9a8dc);--line:light-dark(#e2d8f3,#3d2566);--field:light-dark(#f0e9fb,#2a1648);--act:light-dark(#5a26a0,#d0b2ff);--mo:#5a26a0;--on:light-dark(#fff,#170b2a);
---m:#ffd43b;--t:#3f5fe0;--d:#d3323c;--v:#157a42;--l:light-dark(#e4dcf0,#43315f)}
+--m:#ffd43b;--t:#3f5fe0;--d:#d3323c;--v:#157a42;--fe:light-dark(#ffb0d0,#a83a6e);--l:light-dark(#e4dcf0,#43315f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 #m{touch-action:pan-y;overflow-x:clip}#m .sig{animation:sig .18s ease-out}#m .ant{animation:ant .18s ease-out}@keyframes sig{from{transform:translateX(40px);opacity:.3}}@keyframes ant{from{transform:translateX(-40px);opacity:.3}}@media(prefers-reduced-motion:reduce){#m .sig,#m .ant{animation:none}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:100px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:100px}
 h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.1}
-button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
 :focus-visible{outline:3px solid #f08a00;outline-offset:2px}
 .in{max-width:720px;margin:auto;padding-inline:14px}
 header{background:radial-gradient(circle at 30% 0,#7a35c9,#4a1c86 75%);color:#fff;padding-block:10px 14px}
 .tit{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:8px;min-height:84px;padding-left:62px}
 .tit h1{color:#ffd43b;font:700 clamp(32px,9.6vw,50px)/1 Fredoka,Gabarito,sans-serif;letter-spacing:.01em;margin:0 0 14px}.tit img{height:84px;width:auto}
 .casa{position:absolute;left:14px;top:4px;width:46px;height:46px;border-radius:50%;background:#ffffff2b;display:grid;place-items:center;color:#fff}
-.vuelve{min-height:44px;font-weight:700;color:#fff}.wk{display:flex;align-items:center;gap:8px;margin-top:8px}.wk h2{flex:1;text-align:center;font-size:clamp(21px,6vw,30px)}.wk button{flex:none;width:46px;height:46px;border-radius:50%;background:#ffffff2b;font-size:24px;line-height:1}
+.wk{display:flex;align-items:center;gap:8px;margin-top:8px}.wk h2{flex:1;text-align:center;font-size:clamp(20px,5.6vw,28px);letter-spacing:.03em}.wk button{flex:none;width:46px;height:46px;border-radius:50%;background:#ffffff2b;font-size:24px;line-height:1}
 /* colores de los turnos; .pr es lo previsto */
 .m{--c:var(--m);--f:#33270a}.t{--c:var(--t);--f:#fff}.d{--c:var(--d);--f:#fff}.v{--c:var(--v);--f:#fff}.l{--c:var(--l);--f:var(--ink)}
 .c{background:var(--c);color:var(--f)}.c.pr{background:color-mix(in srgb,var(--c) 24%,var(--bg));color:var(--ink);border:2px dashed var(--c)}.c.x{background:var(--bg);color:var(--soft);border:2px dashed var(--line)}
 #gs{color:light-dark(#b3141c,#ffb3ad);font-weight:700}#gs:not(:empty){margin:0 6px 10px}
 /* mes: hoja de calendario, con los nombres a la izquierda y un cuadro por día y persona */
-.mes{padding:10px 8px 0}.hoja{border:2px solid var(--act);border-radius:16px;overflow:hidden;background:var(--line)}
-.cu{display:grid;grid-template-columns:42px repeat(7,minmax(0,1fr));background:var(--bg);padding:0 5px 0 7px}.cu.cb{background:var(--field);text-align:center;font-weight:700;font-size:14px;line-height:28px}
-.se{grid-template-rows:27px 36px 36px;gap:3px 0;padding-block:3px 5px;border-top:1px solid var(--line)}.q{grid-column:1;align-self:center;font-weight:700;font-size:15px}
-.cu b{grid-row:1;justify-self:center;align-self:center;font-size:18px;min-width:27px;line-height:27px;text-align:center;border-radius:14px}.cu .hoy{background:var(--act);color:var(--on)}.cu .el{box-shadow:0 0 0 3px var(--act)}
-.cu .c{margin-inline:1.5px;padding:0;font-weight:700;border-radius:9px;display:grid;place-items:center;font-size:clamp(9.5px,2.9vw,14px);letter-spacing:-.03em;white-space:nowrap}
+.mes{padding:10px 8px 0}.seg button{flex:1;min-height:42px;border-radius:20px;font-weight:700}.seg [aria-pressed=true]{background:var(--act);color:var(--on)}.vis+.in>.seg{margin-top:10px}.hoja{border:2px solid var(--act);border-radius:16px;overflow:hidden;background:var(--line)}
+.cu{display:grid;grid-template-columns:var(--no,46px) repeat(7,minmax(0,1fr));background:var(--bg);padding:0 1px 0 6px}.cu.cb{background:var(--mo);color:#fff;text-align:center;font-weight:700;font-size:14px;line-height:28px}
+.se{grid-template-rows:26px 33px 33px;gap:3px 0;padding-block:2px 5px;border-top:1px solid var(--line);background:linear-gradient(light-dark(#d8c4f5,#3b2263) 30px,var(--bg) 30px)}
+.ra{align-self:stretch;margin:-2px 0 -5px;border-left:1px solid light-dark(#bfa6e6,#553784)}.hoja.sin .ra{display:none}.q{grid-column:1;align-self:center;font-weight:700;font-size:var(--fn,14px);white-space:nowrap}
+.cu b{grid-row:1;justify-self:center;align-self:center;font-size:18px;min-width:27px;line-height:27px;text-align:center;border-radius:14px}.ff{grid-row:1;align-self:stretch;margin:-2px 0 -1px 1px;background:var(--fe)}.cu .hoy{background:var(--act);color:var(--on)}.cu .el{box-shadow:0 0 0 3px var(--act)}
+.cu .c{margin-inline:1.5px 1px;padding:0;font-weight:700;border-radius:9px;display:grid;place-items:center;font-size:var(--ft,10px);letter-spacing:-.02em;white-space:nowrap}
+@media(max-width:519px){.mes{padding-inline:0}.mes .hoja{border-inline:0;border-radius:0}}
+@media(min-width:900px){.in.mes{max-width:1080px}.mes .cu{--no:80px}.in.anual{max-width:1240px}.anual .cal{grid-template-columns:repeat(4,minmax(0,1fr))}.anual>.seg{max-width:720px;margin-inline:auto}}
 /* en el mes lo previsto va a todo color; pone «Previsto» al pincharlo */
 .cu .c.pr{background:var(--c);color:var(--f);border:0}
 /* año */
-.seg{display:flex;background:var(--field);border-radius:24px;padding:4px;margin-top:16px}.seg button{flex:1;min-height:44px;border-radius:20px;font-weight:700}.seg [aria-pressed=true]{background:var(--act);color:var(--on)}
+.seg{display:flex;background:var(--field);border-radius:24px;padding:4px;margin-top:16px}.vis{display:flex;justify-content:center;gap:8px;padding-top:10px}.vis button{min-width:84px;min-height:38px;border-radius:19px;background:var(--field);font-weight:700;font-size:15.5px}.vis [aria-pressed=true]{background:var(--act);color:var(--on)}
 .ley{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;font-size:14px;font-weight:700}.ley span{border-radius:9px;padding:2px 10px;line-height:22px}
 .cal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;padding-top:18px}@media(min-width:640px){.cal{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .cal>div{border:2px solid var(--act);border-radius:14px;overflow:hidden}.cal h3 button{font:inherit;font-size:18px;min-height:40px;width:100%;background:var(--mo);color:#fff}.g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-size:13px;gap:1px;background:var(--line)}.g>span{background:var(--field);font-weight:700;line-height:22px}.g>i{background:var(--bg)}
 .g button{background:var(--bg);height:38px;font-weight:700;padding:0 1px;display:flex;flex-direction:column;justify-content:flex-start}.g button>i{font-style:normal;line-height:19px;align-self:center;padding-inline:3px;border-radius:7px}.g u{display:block;width:100%;height:8px;margin-bottom:1px;border-radius:2px;text-decoration:none}.g u.c.pr,.g u.c.x{border-width:1px}.g u.x{visibility:hidden}
 .g.uno button{height:32px;justify-content:center;border-width:1px}.g.uno .c{background:var(--c)}.g.uno .pr{background:color-mix(in srgb,var(--c) 24%,var(--bg))}.g.uno .x{background:var(--bg);border-color:transparent;color:var(--soft)}
-.g .hoy i{background:var(--act);color:var(--on)}
-nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}nav button{flex:1;max-width:190px;min-height:52px;border-radius:26px;font-weight:700;font-size:18px;color:var(--soft)}nav button[aria-current=page]{background:var(--act);color:var(--on)}
-dialog{border:0;border-radius:24px;background:var(--bg);color:var(--ink);width:min(520px,calc(100vw - 24px));max-height:90dvh;overflow:auto;padding:22px}dialog::backdrop{background:#12061fb3}dialog h2{font-size:27px;outline:0}dialog h2+p{color:var(--soft);font-weight:600;margin-top:3px}
+.g button.fe,.g.con button.fe{background:var(--fe)}.g.uno button.fe,.g.con button.ap.fe{background:var(--c)}.g .fe i{background:var(--fe);color:var(--ink)}.g.uno .fe i,.g.con .ap.fe i{padding-inline:5px;border-radius:9px}.g .hoy i{background:var(--act);color:var(--on)}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}nav button{flex:1;max-width:190px;min-height:52px;border-radius:26px;font-weight:700;font-size:17px;color:var(--soft)}nav button[aria-current=page]{background:var(--act);color:var(--on)}
+dialog{border:0;border-radius:24px;background:var(--bg);color:var(--ink);width:min(520px,calc(100vw - 24px));max-height:90dvh;overflow:auto;padding:22px}dialog::backdrop{background:#12061fb3}dialog h2{font-size:27px;outline:0}.fn:empty{display:none}dialog h2+p+.fn{color:var(--soft);font-weight:600}dialog h2+p{color:var(--soft);font-weight:600;margin-top:3px}
 .op{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.op button{min-height:62px;border-radius:18px;font-weight:700;font-size:20px}.op button:last-child{grid-column:1/-1}.op [aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--act)}
 .cie{position:absolute;right:14px;top:14px;width:46px;height:46px;border-radius:50%;background:var(--field);font-size:20px;font-weight:700}
 .has{display:flex;align-items:center;gap:12px;margin-top:22px;font-weight:700}.has input{flex:1;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);padding:8px 12px;font-size:16px}
+/* control de horas: el año a la izquierda y las cuentas a la derecha, siempre a la vista */
+.anc{position:sticky;top:0;z-index:4;background:#4f2091;color:#fff;padding-block:4px 8px}.anc .wk{margin-top:0}header.con{padding-bottom:2px;background:linear-gradient(#6f30ba,#4f2091)}
+header.con+.fij{position:sticky;top:0;z-index:4;background:var(--bg);padding-bottom:9px}.fij .anc{position:static}
+.con2>#gs{grid-column:1/-1}.con2>#gs:empty{display:none}.con2{max-width:720px;margin:auto;padding:3px 8px 0}.con2.ano{max-width:1240px}
+.cu2{display:grid;gap:9px;padding-bottom:4px}
+.cu2>button{text-align:left;padding:0;border-bottom:1px solid var(--line);padding-bottom:5px}.cu2 strong{display:block;background:var(--k);color:#1f0c3d;border-radius:9px;padding:6px 10px;font-size:17px;line-height:1.15;overflow-wrap:anywhere;text-transform:uppercase}
+.cu2 span{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;padding:3px 10px 0;font-size:18px;line-height:1.4}.cu2 span b{white-space:nowrap}.cu2 .fa{font-weight:700;font-size:20px}.cu2 .fa.no{color:light-dark(#b3141c,#ffb3ad)}.cu2>.nue{border:2px dashed var(--line);border-radius:12px;min-height:44px;padding:0;text-align:center;font-weight:700;color:var(--act)}
+.ms{display:grid;gap:10px 8px;grid-template-columns:repeat(2,minmax(0,1fr))}.ms>div{border:2px solid var(--act);border-radius:14px;overflow:hidden}@media(min-width:640px){.ms{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.con2.todo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.74fr);gap:10px;align-items:start}.todo .ms{grid-template-columns:minmax(0,1fr)}
+.todo .cu2{position:sticky;top:122px;max-height:calc(100dvh - 206px);overflow-y:auto;gap:5px}.todo .cu2 strong{font-size:13px;padding:4px 7px}.todo .cu2 span{font-size:14px;line-height:1.35;padding:2px 3px 0 5px}.todo .cu2 .fa{font-size:15.5px}
+@media(min-width:900px){.con2.ano .ms{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.con2.horas{max-width:1000px}.horas .cu2{grid-template-columns:1fr 1fr;gap:16px 24px;align-items:start}
+.con2.todo{grid-template-columns:minmax(0,1fr) 290px;gap:18px;max-width:1500px;padding-inline:18px}.con2.todo .ms{grid-template-columns:repeat(3,minmax(0,1fr))}
+.todo .cu2 strong{font-size:14px;padding:4px 9px}.todo .cu2 span{font-size:15px;line-height:1.35;padding-top:2px}.todo .cu2 .fa{font-size:16px}}
+@media(min-width:1180px){.con2.todo .ms{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
+.ms h3{background:var(--mo);color:#fff;font-size:17px;line-height:34px;text-align:center}
+.g.con button{height:34px;justify-content:center;font-size:14px;position:relative}.g.con .fs{background:var(--field)}.g.con .ap{color:#1f0c3d}.g.con .no::after{content:"";position:absolute;right:0;top:0;border:5px solid;border-color:#d3323c #d3323c transparent transparent}
+.tip{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}.tip button{min-height:54px;border-radius:16px;font-weight:700;font-size:16px;line-height:1.1;background:var(--k);color:#1f0c3d;padding:4px 8px;overflow-wrap:anywhere}.tip button:last-child:nth-child(odd){grid-column:1/-1}
+.tie{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.tie button{min-height:48px;border-radius:14px;font-weight:700;font-size:18px;background:var(--k);color:#1f0c3d}.tie .to{grid-column:span 2}.tie .to:only-child{grid-column:1/-1}.tie [aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 5px var(--act)}
+.otr{display:flex;align-items:center;gap:7px;margin-top:12px}.otr .nt{flex:1;padding-inline:8px;text-align:center}
+.lab{display:block;font-weight:700;margin-top:14px}.lab .nt{margin-top:5px;font-weight:500}textarea.nt{resize:vertical;min-height:66px}
+.pal{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.pal label{position:relative}.pal input{position:absolute;opacity:0;inset:0}.pal i{display:block;width:42px;height:42px;border-radius:50%;background:var(--k)}.pal input:checked+i{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--act)}.pal input:focus-visible+i{outline:3px solid #f08a00;outline-offset:7px}
+.ac{display:flex;gap:9px;margin-top:18px}.ac .btn{flex:1}.bo{color:light-dark(#b3141c,#ffb3ad);background:var(--field)}dialog h3{font-size:20px;margin-top:24px}
+.ya .tx{all:unset;cursor:pointer;flex:1}
+.nt{display:block;width:100%;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);padding:9px 14px;font-size:16px}
+.ya{list-style:none;margin:14px 0 0;padding:0}.ya li{display:flex;align-items:center;gap:10px;border-left:9px solid var(--k);border-radius:9px;background:var(--field);padding:6px 6px 6px 11px;margin-top:7px;font-weight:600}.ya small{display:block;font-weight:500;color:var(--soft);font-size:14.5px}.ya .qu{flex:none;width:42px;height:42px;border-radius:50%;font-weight:700;font-size:17px}
+dialog h2{padding-right:54px}
+.btn{min-height:48px;padding:0 20px;border-radius:24px;font-weight:700}.pri{background:var(--act);color:var(--on)}
 #av{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:16px;padding:8px 10px 8px 18px;display:flex;gap:8px;align-items:center;width:max-content;max-width:calc(100vw - 32px);z-index:9;font-weight:600}#av button{min-height:44px;padding:0 10px;font-weight:700;text-decoration:underline}
 </style></head><body>
 <main id="m"></main>
-<nav aria-label="Vistas"><button data-v="mes">Mes</button><button data-v="ano">Año</button></nav>
+<nav aria-label="Vistas"><button data-v="mes">HORARIOS</button><button data-v="p">PITI</button><button data-v="n">MONI</button></nav>
 <dialog id="d"></dialog><div id="av" role="status" hidden></div>
 <script>
 {
@@ -68,7 +98,10 @@ const INI='2026-12-01',LS='horarios',FILA='horarios';
 let S={},F=[],R=null,B=null,url='',yendo=false,otra=false,fallo=false,ts;
 try{url=localStorage.getItem('menuPitiScriptUrl')||''}catch(e){}
 try{const g=JSON.parse(localStorage.getItem(LS));if(g&&g.S){S=g.S;B=g.B;F=g.F||[];R=g.R}}catch(e){}
-function turno(q,f){const s=S[q+'|'+f];if(s)return [s,0];if(f<INI)return ['',0];for(const [a,d,h,t] of F)if(a===q&&f>=d&&f<=h)return [t,0];if(!R||f<R.d)return ['',0];
+/* festivos y días en que la empresa de uno no trabaja, en S: 'h|*|fecha' o 'h|persona|fecha' = nombre */
+const fiesta=(f,q)=>S['h|*|'+f]||q&&S['h|'+q+'|'+f]||'';
+/* lo cambiado a mano manda; luego, las vacaciones de día entero apuntadas en el control de cada uno */
+function turno(q,f){const s=S[q+'|'+f];if(s)return [s,0];for(const k of ['v','va'])if(parseFloat(S['a|'+q+'|'+f+'|'+k])>=8)return ['v',0];if(f<INI)return ['',0];for(const [a,d,h,t] of F)if(a===q&&f>=d&&f<=h)return [t,0];if(q==='p'&&fiesta(f,q))return ['l',0];if(!R||f<R.d)return ['',0];
  if(ds(f)>4)return [(R.fin||{})[q]||'',0];const t=(R.t||{})[q],par=Math.round((fe(lun(f))-fe(R.d))/6048e5)%2===0;return t?[par?t:t==='t'?'m':'t',(R.pre||[]).includes(q)?1:0]:['',0]}
 /* ---- guardar: al momento en el aparato y enseguida en la hoja ----
    Antes de escribir se lee la hoja y solo se cambia encima lo tocado aquí. B es lo último que se sabe que hay en la hoja. */
@@ -91,44 +124,121 @@ async function sinc(){if(!url)return;if(yendo){otra=true;return}yendo=true;clear
  yendo=false;estado();if(otra){otra=false;ts=setTimeout(sinc,300)}else if(fallo)ts=setTimeout(sinc,15000)}
 const cl=([t,p])=>'c '+(t||'x')+(p?' pr':''),di=([t,p])=>t?TUR[t]+(p?', previsto':''):'Sin saber';
 let hoy=iso(new Date());const base=()=>hoy<INI?INI:hoy;
-let sel='',M=base().slice(0,7),v='mes',yr=Math.max(2027,+M.slice(0,4)),quien='',de=0,E=null,tm;
-function avisa(t,des){const a=$('#av');a.innerHTML='<span></span><button>Deshacer</button>';a.firstChild.textContent=t;a.hidden=false;clearTimeout(tm);tm=setTimeout(()=>a.hidden=true,6000);a.lastChild.onclick=()=>{a.hidden=true;des()}}
+let sel='',M=base().slice(0,7),v='mes',yr=Math.max(2027,+M.slice(0,4)),quien='',E=null,tm;
+function avisa(t,des){const a=$('#av');a.innerHTML='<span></span><button>Deshacer</button>';a.firstChild.textContent=typeof t==='function'?t():t;a.hidden=false;clearTimeout(tm);tm=setTimeout(()=>a.hidden=true,6000);a.lastChild.onclick=()=>{a.hidden=true;des()}}
 /* deshacer repone solo lo que tocó ese cambio, sin pisar lo que haya llegado del otro móvil */
 function cambia(t,fn){const a={...S};fn();const L=dif(a,S);guarda();pinta();avisa(t,()=>{for(const k of L)pon(S,k,a[k]);guarda();pinta()})}
 /* ---- pantallas ---- */
-const arriba=(t,a,b,vu)=>`<header><div class="in tit"><a class="casa" href="./" aria-label="Ir al inicio"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5L12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/></svg></a><img src="tolo-reloj.webp" alt=""><h1>HORARIOS</h1></div>${vu?'<div class="in"><button class="vuelve" data-v="ano">‹ Volver al año</button></div>':''}<div class="in wk"><button data-paso="-1" aria-label="${a}">‹</button><h2>${t}</h2><button data-paso="1" aria-label="${b}">›</button></div></header>`;
+const arriba=(t,a,b,T='HORARIOS')=>`<header><div class="in tit"><a class="casa" href="./" aria-label="Ir al inicio"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5L12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/></svg></a><img src="tolo-reloj.webp" alt=""><h1>${T}</h1></div><div class="in wk"><button data-paso="-1" aria-label="${a}">‹</button><h2>${t}</h2><button data-paso="1" aria-label="${b}">›</button></div></header>`;
 /* huecos: en el año, para que cada mes ocupe semanas enteras. hoja: un mes, por semanas, con los nombres a la izquierda */
 const huecos=n=>'<i></i>'.repeat(n);
 function hoja(mes){let h='';
  for(let l=lun(mes+'-01');l.slice(0,7)<=mes;l=mas(l,7)){
-  h+=`<div class="cu se">${QUIEN.map(([,N],r)=>`<span class="q" style="grid-row:${r+2}">${N}</span>`).join('')}`;
+  h+=`<div class="cu se">${QUIEN.map(([,N],r)=>`<span class="q" style="grid-row:${r+2}">${N}</span>`).join('')}${[2,3,4,5,6,7,8].map(c=>`<i class="ra" style="grid-column:${c};grid-row:1/4"></i>`).join('')}`;
   for(let i=0;i<7;i++){const f=mas(l,i);if(f.slice(0,7)!==mes)continue;const c=(f===hoy?'hoy':'')+(f===sel?' el':'');
-   h+=`<b class="${c}" style="grid-column:${i+2}">${+f.slice(8)}</b>`+QUIEN.map(([q,N],r)=>{const t=turno(q,f);return `<button class="${cl(t)}" data-ed="${q}" data-f="${f}" style="grid-row:${r+2};grid-column:${i+2}" aria-label="${N}, ${nom(f)}: ${di(t)}">${t[0]?COR[t[0]]:f<hoy?'':'?'}</button>`}).join('')}
+   h+=`${fiesta(f)?`<i class="ff" style="grid-column:${i+2}"></i>`:''}<b class="${c}" style="grid-column:${i+2}">${+f.slice(8)}</b>`+QUIEN.map(([q,N],r)=>{const t=turno(q,f);return `<button class="${cl(t)}" data-ed="${q}" data-f="${f}" style="grid-row:${r+2};grid-column:${i+2}" aria-label="${N}, ${nom(f)}: ${di(t)}">${t[0]?COR[t[0]]:f<hoy?'':'?'}</button>`}).join('')}
   h+='</div>'}
  return `<div class="hoja"><div class="cu cb"><span></span>${'LMXJVSD'.split('').map(x=>`<span>${x}</span>`).join('')}</div>${h}</div>`}
-const tit=m=>May(MES[m.slice(5)-1])+' '+m.slice(0,4);
-const pmes=()=>arriba(tit(M),'Mes anterior','Mes siguiente',de)+`<div class="in mes"><p id="gs" role="status"></p>${hoja(M)}</div>`;
-function pano(){const Q=quien?[quien]:['p','n'];return arriba(yr,'Año anterior','Año siguiente')+`<div class="in"><div class="seg">${[['','Los dos'],...QUIEN].map(([q,n])=>`<button data-q="${q}" aria-pressed="${q===quien}">${n}</button>`).join('')}</div>
- <div class="ley">${Object.keys(TUR).map(t=>`<span class="c ${t}">${TUR[t]}</span>`).join('')}${quien==='p'?'':'<span class="c m pr" style="line-height:18px">Previsto</span>'}</div>
+const vistas=()=>`<div class="vis"><button data-v="mes" aria-pressed="${v==='mes'}">Mes</button><button data-v="ano" aria-pressed="${v==='ano'}">Año</button></div>`;
+const pmes=()=>arriba(MES[M.slice(5)-1].toUpperCase(),'Mes anterior','Mes siguiente')+vistas()+`<div class="in mes"><p id="gs" role="status"></p>${hoja(M)}</div>`;
+function pano(){const Q=quien?[quien]:['p','n'];return arriba(yr,'Año anterior','Año siguiente')+vistas()+`<div class="in anual"><div class="seg">${[['','Los dos'],...QUIEN].map(([q,n])=>`<button data-q="${q}" aria-pressed="${q===quien}">${n}</button>`).join('')}</div>
+ <div class="ley">${Object.keys(TUR).map(t=>`<span class="c ${t}">${TUR[t]}</span>`).join('')}${quien==='p'?'':'<span class="c m pr" style="line-height:18px">Previsto</span>'}<span style="background:var(--fe)">Festivo</span></div>
  <div class="cal">${MES.map((N,m)=>{const a=yr+'-'+String(m+1).padStart(2,'0'),n=new Date(yr,m+1,0).getDate();if(a<INI.slice(0,7))return '';let g='LMXJVSD'.split('').map(x=>`<span>${x}</span>`).join('')+huecos(ds(a+'-01'));
- for(let i=1;i<=n;i++){const f=a+'-'+String(i).padStart(2,'0'),T=Q.map(q=>turno(q,f));g+=`<button data-a="${f}" class="${quien?cl(T[0]):''} ${f===hoy?'hoy':''}" aria-label="${May(nom(f))}. ${Q.map((q,j)=>(q==='p'?'Piti: ':'Moni: ')+di(T[j])).join('. ')}"><i>${i}</i>${quien?'':T.map(t=>`<u class="${cl(t)}"></u>`).join('')}</button>`}
+ for(let i=1;i<=n;i++){const f=a+'-'+String(i).padStart(2,'0'),T=Q.map(q=>turno(q,f));g+=`<button data-a="${f}" class="${quien?cl(T[0]):''} ${fiesta(f,quien)?'fe':''} ${f===hoy?'hoy':''}" aria-label="${May(nom(f))}. ${Q.map((q,j)=>(q==='p'?'Piti: ':'Moni: ')+di(T[j])).join('. ')}"><i>${i}</i>${quien?'':T.map(t=>`<u class="${cl(t)}"></u>`).join('')}</button>`}
  return `<div><h3><button data-mes="${a}">${May(N)}</button></h3><div class="g ${quien?'uno':''}">${g+huecos(6-ds(a+'-'+n))}</div></div>`}).join('')}</div></div>`}
-function pinta(){$('#m').innerHTML=v==='mes'?pmes():pano();document.querySelectorAll('nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));estado()}
+/* ---- control de horas de cada uno ----
+   Va también en S, con claves de texto:
+   'a|persona|fecha|tipo' = 'horas|nota' (con '+' tras el tipo, si se gana en vez de gastar), 't|persona|año|tipo' = tope del año en horas
+   y 'k|persona|tipo' = tipo nuevo o cambiado, en JSON. El tipo «nota» es una nota suelta, sin gastar nada. Un tope vale para los años siguientes hasta que se cambia.
+   Lo que falta por gastar de vacaciones pasa solo al año siguiente (tipo va). Un día son JOR horas.
+   Tipos: n nombre, c color, u se cuenta en días (d) o en horas (h), m: tope, solo (no hay tope) o gana (se gana y se gasta), x borrado. */
+const JOR=8,TIPOS={v:{n:'Vacaciones',c:'#5cc97f',u:'d',m:'tope'},m:{n:'Horas médico',c:'#ffd43b',u:'h',m:'tope'},p:{n:'Permiso retribuido',c:'#ffa845',u:'h',m:'tope'},f:{n:'Festivo trabajado',c:'#94b6ff',u:'d',m:'solo'},e:{n:'Horas extras',c:'#c49bff',u:'h',m:'gana'},i:{n:'Ingreso familiar',c:'#45c9b8',u:'d',m:'solo'},b:{n:'Baja',c:'#f57b80',u:'d',m:'solo'}};
+const COL=['#5cc97f','#bfe8c8','#ffd43b','#ffa845','#f57b80','#ff9fc6','#c49bff','#94b6ff','#45c9b8','#cdb79a'];
+const tipo=k=>{k=k.replace('+','');if(k==='va')return {...tipo('v'),c:'#bfe8c8',va:1};if(k==='nota')return {n:'Nota',c:'#e4dcf0',u:'h',m:'solo',x:1};const g=S['k|'+v+'|'+k];return g?JSON.parse(g):TIPOS[k]||{n:'?',c:'#cdb79a',u:'h',m:'solo',x:1}};
+const tipos=()=>{const o=Object.keys(TIPOS).concat(Object.keys(S).filter(c=>c.startsWith('k|'+v+'|')&&!TIPOS[c.slice(4)]).map(c=>c.slice(4)).sort());o.splice(1,0,'va');return o};
+const hm=x=>{const m=Math.round(x*60),a=Math.floor(m/60),b=m%60;return b?(a?a+'\u00a0h\u00a0':'')+b+'\u00a0min':a+'\u00a0h'};
+const nt=(k,y)=>tipo(k).n+(k==='va'?' '+(y-1):''),num=n=>String(Math.round(n*100)/100).replace('.',','),can=(h,k)=>tipo(k).u==='d'?num(h/JOR)+(h===JOR?' día':' días'):hm(h);
+function apuntes(q,y,k){const o=[];for(const c in S){const [a,b,f,t]=c.split('|');if(a==='a'&&b===q&&(!y||+f.slice(0,4)===y)&&(!k||t===k)){const x=S[c].indexOf('|');o.push({c,f,t,h:+S[c].slice(0,x),n:S[c].slice(x+1)})}}return o.sort((a,b)=>a.f.localeCompare(b.f))}
+const suma=(q,y,k)=>apuntes(q,y,k).reduce((a,x)=>a+x.h,0),hasta=(q,y,k)=>apuntes(q,0,k).reduce((a,x)=>a+(+x.f.slice(0,4)<=y?x.h:0),0);
+/* cada festivo trabajado da FES días más de vacaciones ese año */
+const FES=2,fes=(q,y)=>suma(q,y,'f')*FES;
+function tope(q,y,k){if(k==='va'){const p=S['t|'+q+'|'+y+'|va'];if(p!==undefined)return p;const t=tope(q,y-1,'v');return t===undefined?t:Math.max(0,t+fes(q,y-1)-suma(q,y-1,'v'))}for(let a=y;a>=2025;a--){const t=S['t|'+q+'|'+a+'|'+k];if(t!==undefined)return t===''?undefined:t}}
+/* g gastado, t lo que hay, q lo que falta por gastar; lo ganado y no gastado sigue de un año a otro */
+function cuenta(q,y,k){const T=tipo(k),g=suma(q,y,k);if(T.m==='solo')return {g};if(T.m==='gana'){const t=hasta(q,y,k+'+')-hasta(q,y-1,k);return {g,t,q:t-g}}let t=tope(q,y,k);if(t===undefined)return {g};if(k==='v')t+=fes(q,y);return {g,t,q:t-g}}
+const queda=(q,y,k)=>{k=k.replace('+','');if(k==='f'&&tope(q,y,'v')!==undefined)k='v';const c=cuenta(q,y,k),n=nt(k,y);return c.t===undefined?`${n}: ${can(c.g,k)}`:c.q<0?`${n}: te pasas ${can(-c.q,k)}`:`${n}: faltan ${can(c.q,k)}`};
+const est=k=>`style="--k:${tipo(k).c}"`;
+function linea(q,k){const T=tipo(k),c=cuenta(q,yr,k),d=T.u==='d',vac=/^va?$/.test(k);if((T.x||k==='va')&&!c.g&&!(k==='va'&&c.t))return '';
+ const l=(a,h,x='')=>`<span class="${x}">${a}<b>${can(h,k)}</b></span>`;
+ return `<button data-lin="${k}" ${est(k)}><strong></strong>${T.m==='gana'?l(d?'Ganados':'Hechas',c.t):''}${l(T.m==='solo'?'Total':vac?'Disfrutadas':d?'Usados':'Usadas',c.g)}${c.t===undefined?'':c.q<0?l('De más',-c.q,'fa no'):l('Faltan',c.q,'fa')}</button>`}
+const ancho=matchMedia('(min-width:900px)');let pv='todo';ancho.addEventListener('change',()=>{if(!$('#d').open)pinta()});
+function pcon(q){const P=pv,D={};for(const x of apuntes(q,yr))(D[x.f]=D[x.f]||[]).push(x);
+ const wk=arriba(yr,'Año anterior','Año siguiente',q==='p'?'PITI':'MONI'),i=wk.indexOf('<div class="in wk">');
+ return wk.slice(0,i).replace('<header>','<header class="con">')+'</header><div class="fij"><div class="anc">'+wk.slice(i).replace('</header>','')+`</div><div class="vis">${[['todo','Todo'],['ano','Año'],['horas','Horas']].map(([k,n])=>`<button data-pv="${k}" aria-pressed="${k===P}">${n}</button>`).join('')}</div></div><div class="con2 ${P}"><p id="gs" role="status"></p>${P==='horas'?'':`<div class="ms">${MES.map((N,m)=>{const a=yr+'-'+String(m+1).padStart(2,'0'),n=new Date(yr,m+1,0).getDate();let g='LMXJVSD'.split('').map(x=>`<span>${x}</span>`).join('')+huecos(ds(a+'-01'));
+ for(let i=1;i<=n;i++){const f=a+'-'+String(i).padStart(2,'0'),L=D[f]||[];let p=0;const bg=L.filter(x=>x.h).map(x=>{const a=p;p=Math.min(100,p+x.h/JOR*100);return `${tipo(x.t).c} ${a}% ${p}%`});
+  g+=`<button data-dia="${f}" class="${fiesta(f,q)?'fe ':''}${ds(f)>4?'fs ':''}${f===hoy?'hoy ':''}${bg.length?'ap ':''}${L.some(x=>x.n)?'no':''}" ${bg.length?`style="background:linear-gradient(to top,${bg.join()}${p<100?`,${fiesta(f,q)?'var(--fe)':'#fff'} ${p}%`:''})"`:''} aria-label="${May(nom(f))}"><i>${i}</i></button>`}
+ return `<div id="m${m}"><h3>${May(N)}</h3><div class="g con">${g+huecos(6-ds(a+'-'+n))}</div></div>`}).join('')}</div>`}${P==='ano'?'':`<div class="cu2">${tipos().map(k=>linea(q,k)).join('')}<button class="nue" data-lin="">+ Añadir</button></div>`}</div>`}
+/* los nombres y las notas los escriben los usuarios: se ponen como texto */
+const rotula=(y=yr)=>document.querySelectorAll('[data-lin]:not(.nue)').forEach(b=>b.querySelector('strong').textContent=nt(b.dataset.lin,y));
+const lista=(L,fe)=>L.length?`<ul class="ya">${L.map(x=>`<li ${est(x.t)}><button class="tx" data-ap="${x.c}"></button><button class="qu" data-bo="${x.c}" aria-label="Borrar">✕</button></li>`).join('')}</ul>`:'';
+function abreD(h,L=[],fe){$('#d').innerHTML='<button class="cie" data-ce aria-label="Cerrar">✕</button>'+h;$('#d').querySelectorAll('.tx').forEach((e,i)=>{const x=L[i],s=document.createElement('small');e.textContent=(fe?May(nom(x.f)):nt(x.t,+x.f.slice(0,4)))+'\u00a0· '+(x.t.endsWith('+')?'+':'')+can(x.h,x.t);if(x.t==='nota')e.textContent=nt(x.t);if(x.n){s.textContent=x.n;e.append(s)}});if(!$('#d').open)$('#d').showModal();$('#d').scrollTop=0}
+function dia(f){const L=apuntes(v,+f.slice(0,4)).filter(x=>x.f===f);E={q:v,f};abreD(`<h2 tabindex="-1" autofocus>${May(nom(f))}</h2><p class="fn"></p>${lista(L)}<div class="tip">${tipos().filter(k=>!tipo(k).x).map(k=>`<button data-tip="${k}" ${est(k)}></button>`).join('')}${L.some(x=>x.t==='nota')?'':`<button data-tip="nota" ${est('nota')}></button>`}</div>`,L);$('#d').querySelectorAll('[data-tip]').forEach(b=>b.textContent=nt(b.dataset.tip,yr));$('#d .fn').textContent=fiesta(f,v)}
+/* k lleva '+' si es para ganar */
+function tiempo(k){const b=k.replace('+',''),T=tipo(b),g=T.m==='gana',mas_=k!==b,c='a|'+E.q+'|'+E.f+'|'+k,y=S[c],h=y?+y.split('|')[0]:0,d=T.u==='d',B=(x,t,z='')=>`<button class="${z}" data-h="${x}" aria-pressed="${x===h}">${t}</button>`,H=[...Array(15)].map((_,i)=>(i+1)/2);E.k=k;E.h=h;
+ abreD(`<h2 tabindex="-1" autofocus></h2><p>${May(nom(E.f))}</p>${g?`<div class="seg"><button data-tip="${b}+" aria-pressed="${mas_}">${d?'Ganar':'Hechas'}</button><button data-tip="${b}" aria-pressed="${!mas_}">Gastar</button></div>`:''}
+ <label class="lab" for="no">Notas<textarea class="nt" id="no" rows="2" maxlength="300"></textarea></label>${d&&!mas_&&b!=='f'?`<label class="has" for="f3">Hasta<input type="date" id="f3" min="${E.f}" max="${yr}-12-31" value="${E.f}"></label>`:''}
+ ${b==='nota'?'':`<div class="tie" ${est(b)}>${d?(mas_?B(16,'2 días','to')+B(8,'1 día','to'):b==='f'?B(8,'Apuntar','to'):B(8,'Día entero','to')+B(4,'Medio día','to')):H.map(x=>B(x,num(x).replace(/^0,5$/,'½').replace(',5','½')+' h')).join('')+B(8,'Día')}</div>${d?'':`<div class="otr"><input class="nt" id="oh" inputmode="numeric" autocomplete="off" aria-label="Horas"><b>h</b><input class="nt" id="om" inputmode="numeric" autocomplete="off" aria-label="Minutos"><b>min</b><button class="btn pri" data-ot>Poner</button></div>`}`}${y||b==='nota'?`<div class="ac"><button class="btn pri" data-h="${h}">Guardar</button>${y?`<button class="btn bo" data-bo="${c}">Borrar</button>`:''}</div>`:''}`);if(h&&!d&&(h*2)%1){$('#oh').value=Math.floor(Math.round(h*60)/60);$('#om').value=Math.round(h*60)%60}
+ $('#d h2').textContent=nt(b,yr);const a=!y&&b!=='nota'&&apuntes(E.q,0).find(x=>x.f===E.f&&x.t!=='nota');$('#no').value=y?y.slice(y.indexOf('|')+1):a?a.n:''}
+/* una línea: su nombre, color y tope, y todo lo apuntado en el año. Sin k, un tipo nuevo */
+function ficha2(k){const T=k?tipo(k):{n:'',c:COL.find(c=>!tipos().some(t=>tipo(t).c===c))||COL[9],u:'h',m:'tope'},L=k?apuntes(v,yr).filter(x=>x.t.replace('+','')===k):[],t=k?(T.m==='tope'?tope(v,yr,k):undefined):undefined,va=k==='va';E={q:v,k};
+ const op=(a,b)=>a.map(([x,y])=>`<option value="${x}" ${x===b?'selected':''}>${y}</option>`).join('');
+ abreD(`<h2 tabindex="-1" autofocus></h2><form id="ft">${va?'':`<label class="lab" for="tn">Nombre<input class="nt" id="tn" maxlength="30" required autocomplete="off"></label><div class="lab">Color<div class="pal">${[...new Set([...COL,T.c])].map((c,i)=>`<label style="--k:${c}"><input type="radio" name="co" value="${c}" aria-label="Color ${i+1}" ${c===T.c?'checked':''}><i></i></label>`).join('')}</div></div>
+ <label class="lab" for="tu">Se cuenta en<select class="nt" id="tu">${op([['h','Horas'],['d','Días']],T.u)}</select></label><label class="lab" for="tm">Máximo al año<select class="nt" id="tm">${op([['tope','Sí, hay un máximo'],['solo','No hay máximo'],['gana','Primero se ganan y luego se gastan']],T.m)}</select></label>`}
+ <label class="lab" for="to" id="lt" ${T.m==='tope'?'':'hidden'}><span></span><input class="nt" id="to" inputmode="decimal" autocomplete="off" value="${t===undefined?'':num(T.u==='d'?t/JOR:t)}"></label>
+ <div class="ac"><button class="btn pri">Guardar</button>${k&&!va?`<button type="button" class="btn bo" data-bt="${k}">Borrar</button>`:''}</div></form>${L.length?`<h3>${yr}</h3>`:''}${lista(L)}`,L,1);
+ $('#d h2').textContent=k?nt(k,yr):'Nuevo';if($('#tn'))$('#tn').value=T.n;rotT()}
+function rotT(){const u=$('#tu')?$('#tu').value:'d',m=$('#tm')?$('#tm').value:'tope';$('#lt').hidden=m!=='tope';$('#lt span').textContent='Máximo de '+(u==='d'?'días':'horas')+' en '+yr}
+/* la letra de los turnos y de los nombres se mide y se ajusta a su hueco: así cabe con cualquier letra, tamaño y pantalla */
+function ajusta(){const H=$('.hoja');if(!H)return;const c=H.querySelector('.cu .c'),q=H.querySelector('.q');if(!c)return;
+ const mide=(b,L,max,sitio)=>{const e=document.createElement('span');e.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font-weight:700;font-size:20px';b.append(e);let w=0;for(const t of L){e.textContent=t;w=Math.max(w,e.getBoundingClientRect().width)}e.remove();return Math.min(max,20*sitio/w).toFixed(2)+'px'};
+ H.style.setProperty('--ft',mide(H,Object.values(COR),15,c.clientWidth-5));H.style.setProperty('--fn',mide(H,QUIEN.map(x=>x[1]),17,q.clientWidth-7))}
+addEventListener('resize',ajusta);document.fonts&&document.fonts.addEventListener('loadingdone',ajusta);
+function pinta(){$('#m').innerHTML=v==='mes'?pmes():v==='ano'?pano():pcon(v);if(v==='p'||v==='n')rotula();document.querySelectorAll('nav button').forEach(b=>b.dataset.v===(v==='ano'?'mes':v)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));estado();ajusta()}
 /* se pincha un turno, salen los colores y el que se pincha queda puesto; con otra fecha en «Hasta», todos esos días */
-function ficha(q,f){const t=turno(q,f);E={q,f};$('#d').innerHTML=`<button class="cie" data-ce aria-label="Cerrar">✕</button><h2 tabindex="-1" autofocus>${q==='p'?'Piti':'Moni'}</h2><p>${May(nom(f))}${t[1]?' · Previsto':''}</p><div class="op">${['m','t','d','l','v'].map(k=>`<button class="c ${k}" data-tu="${k}" aria-pressed="${k===t[0]}">${TUR[k]}</button>`).join('')}</div><label class="has" for="f2">Hasta<input type="date" id="f2" min="${f}" value="${f}"></label>`;$('#d').showModal()}
+function ficha(q,f){const t=turno(q,f);E={q,f};$('#d').innerHTML=`<button class="cie" data-ce aria-label="Cerrar">✕</button><h2 tabindex="-1" autofocus>${q==='p'?'Piti':'Moni'}</h2><p>${May(nom(f))}${t[1]?' · Previsto':''}</p><p class="fn"></p><div class="op">${['m','t','d','l','v'].map(k=>`<button class="c ${k}" data-tu="${k}" aria-pressed="${k===t[0]}">${TUR[k]}</button>`).join('')}</div><label class="has" for="f2">Hasta<input type="date" id="f2" min="${f}" value="${f}"></label>`;$('#d .fn').textContent=fiesta(f,q);$('#d').showModal()}
 /* mes o año anterior o siguiente, con las flechas o deslizando el dedo */
-function paso(n){if(v==='ano'){const y=Math.max(+INI.slice(0,4),yr+n);if(y===yr)return;yr=y}else{const x=masMes(M,n);if(x<INI.slice(0,7))return;M=x;sel=''}pinta();$('#m>div').classList.add(n>0?'sig':'ant')}
+function paso(n){if(v!=='mes'){const y=Math.max(2026,yr+n);if(y===yr)return;yr=y}else{const x=masMes(M,n);if(x<INI.slice(0,7))return;M=x;sel=''}pinta();$('#m>div:last-child').classList.add(n>0?'sig':'ant')}
+/* en el móvil, el calendario se abre por el mes en curso */
+function aHoy(){const o=(v==='p'||v==='n')&&!ancho.matches&&yr===+hoy.slice(0,4)&&hoy.slice(5,7)>'02'&&$('#m'+ +(hoy.slice(5,7)-1));if(o)scrollTo(0,scrollY+o.getBoundingClientRect().top-$('.fij').offsetHeight-4)}
 let tx=null,ty;const m=$('#m');
 m.addEventListener('touchstart',e=>{const t=e.touches;tx=t.length===1?t[0].clientX:null;ty=t[0].clientY},{passive:true});
 m.addEventListener('touchend',e=>{if(tx===null)return;const t=e.changedTouches[0],x=t.clientX-tx,y=t.clientY-ty;tx=null;if(Math.abs(x)>50&&Math.abs(x)>1.5*Math.abs(y)){if(e.cancelable)e.preventDefault();paso(x<0?1:-1)}});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
- if(D.v){if(D.v==='mes')M=base().slice(0,7);sel='';v=D.v;de=0;pinta();scrollTo(0,0)}
+ if(D.v){if(D.v==='mes')M=base().slice(0,7);sel='';v=D.v;yr=v==='ano'?Math.max(2027,+hoy.slice(0,4)):+hoy.slice(0,4);pinta();scrollTo(0,0);aHoy()}
+ else if(D.pv){pv=D.pv;pinta();scrollTo(0,0);aHoy();$(`[data-pv="${pv}"]`).focus({preventScroll:true})}
  else if(D.paso){paso(+D.paso);$(`[data-paso="${D.paso}"]`).focus({preventScroll:true})}
- else if(D.a||D.mes){v='mes';de=1;sel=D.a||'';M=(D.a||D.mes).slice(0,7);pinta();scrollTo(0,0)}
+ else if(D.a||D.mes){v='mes';sel=D.a||'';M=(D.a||D.mes).slice(0,7);pinta();scrollTo(0,0)}
  else if('q' in D){quien=D.q;pinta();$(`[data-q="${quien}"]`).focus({preventScroll:true})}
  else if(D.ed)ficha(D.ed,D.f)
- else if(D.tu){const {q,f}=E,i=$('#f2').value,b=i>f?i:f;$('#d').close();cambia('Guardado',()=>{for(let x=f,n=0;x<=b&&n<400;x=mas(x,1),n++)S[q+'|'+x]=D.tu});const o=$(`[data-ed="${q}"][data-f="${f}"]`);if(o)o.focus({preventScroll:true})}
+ else if(D.tu){const {q,f}=E,i=$('#f2').value,b=i>f?i:f;$('#d').close();const va=D.tu==='v';cambia(va?()=>queda(q,+f.slice(0,4),'v'):'Guardado',()=>{for(let x=f,n=0;x<=b&&n<400;x=mas(x,1),n++){
+   /* las vacaciones se descuentan en el control de cada uno, menos los findes y festivos de Piti, que solo se pintan; otro turno las quita */
+   if(va&&turno(q,x)[0]==='v')continue;const cuen=va&&!(q==='p'&&(ds(x)>4||fiesta(x,q)));
+   if(!va)for(const k of ['v','va'])if(parseFloat(S['a|'+q+'|'+x+'|'+k])>=JOR)delete S['a|'+q+'|'+x+'|'+k];
+   if(cuen){for(const y of apuntes(q,0))if(y.f===x&&y.t!=='nota')delete S[y.c];delete S[q+'|'+x];S['a|'+q+'|'+x+'|v']=JOR+'|'}else S[q+'|'+x]=D.tu}});const o=$(`[data-ed="${q}"][data-f="${f}"]`);if(o)o.focus({preventScroll:true})}
+ else if(D.dia)dia(D.dia)
+ else if(D.tip)tiempo(D.tip)
+ else if('lin' in D)ficha2(D.lin)
+ else if(D.ap){const [,q,f,k]=D.ap.split('|');E={q,f};E.k=k;tiempo(k)}
+ else if(D.bo){$('#d').close();cambia('Borrado',()=>delete S[D.bo])}
+ else if(D.bt){const k=D.bt;$('#d').close();cambia('Borrado',()=>S['k|'+E.q+'|'+k]=JSON.stringify({...tipo(k),x:1}))}
+ else if(D.h||'ot' in D){const {q,f,k}=E,H=D.h||Math.round(((+$('#oh').value||0)+(+$('#om').value||0)/60)*1e4)/1e4,n=$('#no').value.trim(),i=$('#f3')&&$('#f3').value,b=i>f?i:f,nota=k==='nota';if('ot' in D&&!(H>0&&H<=24))return $('#oh').focus();if(nota&&!n)return $('#no').focus();$('#d').close();
+  /* en varios días seguidos se saltan los que libra; las vacaciones de Moni van por días naturales */
+  cambia(nota?'Guardado':()=>queda(q,+f.slice(0,4),k),()=>{for(let x=f,j=0;x<=b&&j<400;x=mas(x,1),j++){if(b>f&&!(q==='n'&&/^va?$/.test(k))){const t=turno(q,x)[0];if(t==='l'||(q==='p'&&fiesta(x,q))||(ds(x)>4&&(q==='p'||!t)))continue}
+   /* lo nuevo sustituye a lo que hubiera ese día, menos las notas sueltas; si era solo corregir un apunte, cambia ese */
+   const c='a|'+q+'|'+x+'|'+k;if(!nota){if(!S[c])for(const y of apuntes(q,0))if(y.f===x&&y.t!=='nota')delete S[y.c];if(H>=JOR&&k!=='f')delete S[q+'|'+x]}S[c]=H+'|'+n}})}
  else if('ce' in D)$('#d').close()});
+document.addEventListener('change',e=>{if(e.target.id==='tu'||e.target.id==='tm')rotT()});
+document.addEventListener('submit',e=>{e.preventDefault();const va=E.k==='va',T=va?{u:'d',m:'tope'}:{n:$('#tn').value.trim(),c:$('[name=co]:checked').value,u:$('#tu').value,m:$('#tm').value},t=$('#to').value.trim().replace(',','.');if((!va&&!T.n)||(t!==''&&!(+t>=0)))return $('#to').focus();
+ const k=E.k||'z'+Date.now().toString(36),c='t|'+E.q+'|'+yr+'|'+k,h=t===''?undefined:+t*(T.u==='d'?JOR:1);$('#d').close();cambia('Guardado',()=>{if(!va)S['k|'+E.q+'|'+k]=JSON.stringify(T);if(T.m==='tope'&&h!==(E.k?tope(E.q,yr,k):undefined))S[c]=h===undefined?(va?undefined:''):h;if(S[c]===undefined)delete S[c]})});
 $('#d').addEventListener('click',e=>{if(e.target===$('#d')){const r=$('#d').getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)$('#d').close()}});
 /* si se deja abierta y cambia el día, pasa sola a hoy */
 document.addEventListener('visibilitychange',()=>{const n=iso(new Date());if(!document.hidden&&n!==hoy){const m=base().slice(0,7);hoy=n;if(M===m)M=base().slice(0,7);if(!$('#d').open)pinta()}if(!document.hidden)sinc()});

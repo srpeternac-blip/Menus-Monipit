@@ -13,11 +13,17 @@ App familiar en GitHub Pages, sin compilar. `index.html` es el inicio, con las t
 - La lista de partida es `inicial()`. Una clave nueva se añade sola a lo ya guardado (`alDia`); cambiar una que ya existe no cambia la guardada.
 
 ## Horarios
+Tres pestañas: HORARIOS (los turnos, con botones Mes y Año), PITI y MONI (control de horas de cada uno, con botones Todo, Año y Horas).
 - Turnos: mañana, tarde, doble, libre y vacaciones. Las horas no se muestran.
-- El mes lo eligió el usuario: nombres a la izquierda y un cuadrado por día con el turno escrito. Nada de iniciales ni barras seguidas. Solo el calendario, sin bloque con el turno de hoy, y un solo mes en pantalla, entero.
-- Se pasa de mes con las flechas, una a cada lado del nombre, o deslizando el dedo.
+- El mes lo eligió el usuario: nombres a la izquierda, un cuadrado por día con el turno escrito, cuadrícula y la franja de los números sombreada. Nada de iniciales ni barras seguidas. Un solo mes en pantalla, entero, con el nombre en mayúsculas y sin año. La letra se ajusta sola al hueco (`ajusta`).
+- Se pasa de mes o de año con las flechas, una a cada lado del nombre, o deslizando el dedo.
 - Editar son dos toques: el turno de un día y el color, que queda puesto sin confirmar. «Hasta» sirve para varios días seguidos.
-- Los turnos no van en el repositorio, que es público: están en la fila `horarios` de la pestaña Menus. Formato en `horarios.html`: `f` tramos fijos, `r` alternancia por semanas, `s` lo cambiado a mano, que manda sobre todo. La app solo escribe `s`.
+- PITI y MONI: el calendario a la izquierda y las cuentas en líneas a la derecha, no en tarjetas. Se toca un día, el tipo y el tiempo, y la app dice lo que falta. Tipos, máximos y notas, todo editable. No usar la palabra «tope»: «Máximo al año».
+- Lo que se pone en un día sustituye a lo que hubiera; no se suma. Las notas sueltas se quedan.
+- Las vacaciones puestas en HORARIOS se descuentan solas en PITI o MONI, y al revés. En Piti no cuentan findes ni festivos; en Moni, todos los días. Lo que sobra pasa al año siguiente.
+- Festivo trabajado: solo se apunta, y suma 2 días a las vacaciones de ese año.
+- Festivos en rosa en todos los calendarios. Los días propios de la empresa de Piti solo le cuentan a Piti.
+- Ni turnos, ni festivos de empresa, ni apuntes, ni notas van en el repositorio, que es público: están en la fila `horarios` de la pestaña Menus. Formato en `horarios.html`: `f` tramos fijos, `r` alternancia por semanas, `s` lo cambiado a mano, que manda sobre todo, y ahí también el control de horas (claves `a|`, `t|`, `k|` y `h|`). La app solo escribe `s`.
 - Los turnos de una foto se añaden a `f` en la hoja, sin tocar `s`. Lo que no se lea o no se sepa va con turno vacío (sale «?») y se pregunta. No subir la foto ni datos de otras personas.
 
 ## Añadir el menú del cole de un mes
