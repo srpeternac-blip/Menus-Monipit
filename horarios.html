@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Horarios, PMR app</title><link rel="icon" type="image/png" href="icono-192.png?v=2"><link rel="apple-touch-icon" href="icono-180.png?v=2"><link rel="manifest" href="manifest.json?v=3"><meta name="apple-mobile-web-app-title" content="PMR app">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('menuPitiTheme')||'light'}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fredoka:wght@700&family=Gabarito:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#170b2a);--ink:light-dark(#2a1050,#f3ecff);--soft:light-dark(#6a5a88,#b9a8dc);--line:light-dark(#e2d8f3,#3d2566);--field:light-dark(#f0e9fb,#2a1648);--act:light-dark(#5a26a0,#d0b2ff);--mo:#5a26a0;--on:light-dark(#fff,#170b2a);
+--m:#ffd43b;--t:#3f5fe0;--d:#d3323c;--v:#157a42;--l:light-dark(#e4dcf0,#43315f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:100px}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.1}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid #f08a00;outline-offset:2px}
+.in{max-width:720px;margin:auto;padding-inline:14px}
+header{background:radial-gradient(circle at 30% 0,#7a35c9,#4a1c86 75%);color:#fff;padding-block:10px 14px}
+.tit{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:8px;min-height:84px;padding-left:62px}
+.tit h1{color:#ffd43b;font:700 clamp(32px,9.6vw,50px)/1 Fredoka,Gabarito,sans-serif;letter-spacing:.01em;margin:0 0 14px}.tit img{height:84px;width:auto}
+.casa{position:absolute;left:14px;top:4px;width:46px;height:46px;border-radius:50%;background:#ffffff2b;display:grid;place-items:center;color:#fff}
+.wk{display:flex;align-items:center;gap:8px;margin-top:8px}.wk h2{flex:1;text-align:center;font-size:clamp(21px,6vw,30px)}.wk button{flex:none;width:46px;height:46px;border-radius:50%;background:#ffffff2b;font-size:24px;line-height:1}
+/* día elegido */
+.dia{padding-top:14px}.dt{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}.dt h3{font-size:22px}.dt button{flex:none;min-height:44px;padding:0 18px;border-radius:22px;background:var(--field);font-weight:700}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.dos button{text-align:left;border-radius:18px;padding:10px 14px 12px;min-height:82px}.dos span{display:block;font-weight:600;font-size:16px}.dos span{display:flex;justify-content:space-between;align-items:center;gap:6px}.dos i{font-style:normal;font-weight:700;font-size:15px;padding:3px 11px;border-radius:14px;background:#fff;color:#2a1050;box-shadow:0 1px 3px #0004}.dos small{display:block;font-size:14px;font-weight:600;line-height:1.1}.dos b{display:block;margin-top:6px;font:700 clamp(21px,6.2vw,30px)/1.1 Gabarito,sans-serif}
+/* colores de los turnos; .pr es lo previsto */
+.m{--c:var(--m);--f:#33270a}.t{--c:var(--t);--f:#fff}.d{--c:var(--d);--f:#fff}.v{--c:var(--v);--f:#fff}.l{--c:var(--l);--f:var(--ink)}
+.c{background:var(--c);color:var(--f)}.c.pr{background:color-mix(in srgb,var(--c) 24%,var(--bg));color:var(--ink);border:2px dashed var(--c)}.c.x{background:var(--bg);color:var(--soft);border:2px dashed var(--line)}
+#gs{color:light-dark(#b3141c,#ffb3ad);font-weight:700}#gs:not(:empty){margin-top:10px}
+/* mes: hoja de calendario, con los nombres a la izquierda y un cuadro por día y persona */
+.mes{padding:18px 8px 0}.hoja{border:2px solid var(--act);border-radius:16px;overflow:hidden;background:var(--line)}.hoja+.hoja{margin-top:22px}
+.hoja h3{background:var(--mo);color:#fff;text-align:center;font-size:22px;padding:8px}
+.cu{display:grid;grid-template-columns:42px repeat(7,minmax(0,1fr));background:var(--bg);padding:0 5px 0 7px}.cu.cb{background:var(--field);text-align:center;font-weight:700;font-size:14px;line-height:28px}
+.se{grid-template-rows:28px 38px 38px;gap:3px 0;padding-block:5px 7px;border-top:1px solid var(--line)}.q{grid-column:1;align-self:center;font-weight:700;font-size:15px}
+.cu button{grid-row:1/4;display:grid;grid-template-rows:subgrid;padding:0 1.5px;font-weight:700;text-align:center;position:relative}
+.cu b{justify-self:center;font-size:17px;min-width:28px;line-height:28px;border-radius:14px}.cu .hoy b{background:var(--act);color:var(--on)}
+.cu button[aria-pressed=true]::after{content:"";position:absolute;inset:-3px -1.5px -4px;border:3px solid var(--act);border-radius:11px}
+.cu .c{border-radius:8px;display:grid;place-items:center;font-size:clamp(9.5px,2.9vw,14px);letter-spacing:-.03em;white-space:nowrap}
+/* en el mes lo previsto va a todo color; «Previsto» sale al tocar el día */
+.cu .c.pr{background:var(--c);color:var(--f);border:0}
+/* año */
+.seg{display:flex;background:var(--field);border-radius:24px;padding:4px;margin-top:16px}.seg button{flex:1;min-height:44px;border-radius:20px;font-weight:700}.seg [aria-pressed=true]{background:var(--act);color:var(--on)}
+.ley{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;font-size:14px;font-weight:700}.ley span{border-radius:9px;padding:2px 10px;line-height:22px}
+.cal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;padding-top:18px}@media(min-width:640px){.cal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cal>div{border:2px solid var(--act);border-radius:14px;overflow:hidden}.cal h3 button{font:inherit;font-size:18px;min-height:40px;width:100%;background:var(--mo);color:#fff}.g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-size:13px;gap:1px;background:var(--line)}.g>span{background:var(--field);font-weight:700;line-height:22px}.g>i{background:var(--bg)}
+.g button{background:var(--bg);height:38px;font-weight:700;padding:0 1px;display:flex;flex-direction:column;justify-content:flex-start}.g button>i{font-style:normal;line-height:19px;align-self:center;padding-inline:3px;border-radius:7px}.g u{display:block;width:100%;height:8px;margin-bottom:1px;border-radius:2px;text-decoration:none}.g u.c.pr,.g u.c.x{border-width:1px}.g u.x{visibility:hidden}
+.g.uno button{height:32px;justify-content:center;border-width:1px}.g.uno .c{background:var(--c)}.g.uno .pr{background:color-mix(in srgb,var(--c) 24%,var(--bg))}.g.uno .x{background:var(--bg);border-color:transparent;color:var(--soft)}
+.g .hoy i{background:var(--act);color:var(--on)}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}nav button{flex:1;max-width:190px;min-height:52px;border-radius:26px;font-weight:700;font-size:18px;color:var(--soft)}nav button[aria-current=page]{background:var(--act);color:var(--on)}
+dialog{border:0;border-radius:24px;background:var(--bg);color:var(--ink);width:min(520px,calc(100vw - 24px));max-height:90dvh;overflow:auto;padding:22px}dialog::backdrop{background:#12061fb3}dialog h2{font-size:27px;outline:0}dialog h2+p{color:var(--soft);font-weight:600;margin-top:3px}
+.op{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}.op label{position:relative;cursor:pointer}.op input{position:absolute;opacity:0;inset:0}.op span{display:grid;place-items:center;min-height:54px;border-radius:16px;font-weight:700;font-size:18px}.op input:checked+span{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--act)}.op input:focus-visible+span{outline:3px solid #f08a00;outline-offset:7px}
+.has{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:20px}.has label{font-weight:600}.has input{display:block;width:100%;min-height:48px;margin-top:5px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);padding:8px 10px;font-size:16px}
+.ac{display:flex;gap:10px;margin-top:22px}.btn{flex:1;min-height:48px;padding:0 16px;border-radius:24px;font-weight:700;background:var(--field)}.pri{background:var(--act);color:var(--on)}
+#av{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:16px;padding:8px 10px 8px 18px;display:flex;gap:8px;align-items:center;width:max-content;max-width:calc(100vw - 32px);z-index:9;font-weight:600}#av button{min-height:44px;padding:0 10px;font-weight:700;text-decoration:underline}
+</style></head><body>
+<main id="m"></main>
+<nav aria-label="Vistas"><button data-v="mes">Mes</button><button data-v="ano">Año</button></nav>
+<dialog id="d"></dialog><div id="av" role="status" hidden></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fe=f=>new Date(f+'T12:00'),mas=(f,n)=>{const d=fe(f);return iso(new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12))};
+const ds=f=>(fe(f).getDay()+6)%7,lun=f=>mas(f,-ds(f)),masMes=(M,n)=>iso(new Date(+M.slice(0,4),+M.slice(5,7)-1+n,1,12)).slice(0,7);
+const MES='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' '),DIA='lunes martes miércoles jueves viernes sábado domingo'.split(' '),May=t=>t[0].toUpperCase()+t.slice(1);
+const nom=f=>`${DIA[ds(f)]} ${+f.slice(8)} de ${MES[f.slice(5,7)-1]}`;
+const QUIEN=[['p','Piti'],['n','Moni']],TUR={m:'Mañana',t:'Tarde',d:'Doble',l:'Libre',v:'Vacaciones'},COR={...TUR,v:'Vacas'};
+/* ---- horarios ----
+   Los turnos no van en este archivo, porque el repositorio es público: están en la hoja de Drive de Menús,
+   en una sola fila de la pestaña Menus con weekId «horarios» (no es una fecha, así que Menús no la mira).
+   f: tramos fijos [persona, desde, hasta, turno], sacados de las fotos y de lo que dicen los usuarios.
+   r: alternancia por semanas {d: lunes en que empieza, t: {persona: turno de esa semana}, fin: {persona: turno del finde}, pre: [personas en las que es solo lo previsto]}.
+   s: lo cambiado a mano en la app, 'persona|fecha': turno. Manda sobre todo y es lo único que escribe la app. */
+const INI='2026-12-28',LS='horarios',FILA='horarios';
+let S={},F=[],R=null,B=null,url='',yendo=false,otra=false,fallo=false,ts;
+try{url=localStorage.getItem('menuPitiScriptUrl')||''}catch(e){}
+try{const g=JSON.parse(localStorage.getItem(LS));if(g&&g.S){S=g.S;B=g.B;F=g.F||[];R=g.R}}catch(e){}
+function turno(q,f){const s=S[q+'|'+f];if(s)return [s,0];if(f<INI)return ['',0];for(const [a,d,h,t] of F)if(a===q&&f>=d&&f<=h)return [t,0];if(!R||f<R.d)return ['',0];
+ if(ds(f)>4)return [(R.fin||{})[q]||'',0];const t=(R.t||{})[q],par=Math.round((fe(lun(f))-fe(R.d))/6048e5)%2===0;return t?[par?t:t==='t'?'m':'t',(R.pre||[]).includes(q)?1:0]:['',0]}
+/* ---- guardar: al momento en el aparato y enseguida en la hoja ----
+   Antes de escribir se lee la hoja y solo se cambia encima lo tocado aquí. B es lo último que se sabe que hay en la hoja. */
+const dif=(a,b)=>[...new Set([...Object.keys(a),...Object.keys(b)])].filter(k=>a[k]!==b[k]),pon=(X,k,v)=>{if(v===undefined)delete X[k];else X[k]=v};
+function abre(d){if(!d||typeof d.menus!=='object')throw new Error('sin datos');const w=d.menus[FILA];return w&&w.days&&w.days.horarios||null}
+async function api(action,payload){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,payload})}),j=await r.json();if(!j.ok)throw new Error(j.error||'Error del script');return j.data}
+const local=()=>{try{localStorage.setItem(LS,JSON.stringify({S,B,F,R}))}catch(e){}};
+/* solo avisa si algo va mal */
+function estado(){const e=$('#gs');if(e)e.textContent=!url?'Sin conectar a Drive':fallo?'No se puede guardar en Drive':''}
+function guarda(){local();estado();clearTimeout(ts);ts=setTimeout(sinc,400)}
+/* si los dos guardáis a la vez, uno puede pisar al otro: se mira un poco después y, si tu cambio se ha perdido, se repone */
+function vigila(L,ms){setTimeout(async()=>{try{const X=abre(await api('load')),V=X&&X.s||{};let n=0;for(const [k,v,o] of L)if(V[k]===o&&v!==o&&S[k]===v){pon(B,k,o);n++}if(n)sinc()}catch(e){}},ms)}
+async function sinc(){if(!url)return;if(yendo){otra=true;return}yendo=true;clearTimeout(ts);
+ try{const L=abre(await api('load')),ini={...S},N=L&&L.s||{},X={...N};for(const k of dif(ini,B||{}))pon(X,k,ini[k]);const cam=dif(X,N);
+  if(cam.length){await api('saveWeek',{weekId:FILA,turno:'normal',days:{horarios:{f:F,r:R,...L,s:X}}});if(!abre(await api('load')))throw new Error('no se ha guardado')}
+  const antes={...S},viejo=JSON.stringify([F,R]),tarde=dif(antes,ini);B={...X};for(const k of tarde)pon(X,k,antes[k]);S=X;if(L){F=L.f||[];R=L.r||null}fallo=false;local();
+  if(cam.length){const v=cam.map(k=>[k,B[k],N[k]]);vigila(v,2500);vigila(v,9000)}
+  if((dif(S,antes).length||viejo!==JSON.stringify([F,R]))&&!$('#d').open)pinta();if(tarde.length)otra=true}
+ catch(e){fallo=true}
+ yendo=false;estado();if(otra){otra=false;ts=setTimeout(sinc,300)}else if(fallo)ts=setTimeout(sinc,15000)}
+const cl=([t,p])=>'c '+(t||'x')+(p?' pr':''),di=([t,p])=>t?TUR[t]+(p?', previsto':''):'Sin saber';
+let hoy=iso(new Date());const base=()=>hoy<INI?INI:hoy;
+let sel=base(),M=sel.slice(0,7),v='mes',yr=Math.max(2027,+M.slice(0,4)),quien='',de=0,E=null,tm;
+function avisa(t,des){const a=$('#av');a.innerHTML='<span></span><button>Deshacer</button>';a.firstChild.textContent=t;a.hidden=false;clearTimeout(tm);tm=setTimeout(()=>a.hidden=true,6000);a.lastChild.onclick=()=>{a.hidden=true;des()}}
+/* deshacer repone solo lo que tocó ese cambio, sin pisar lo que haya llegado del otro móvil */
+function cambia(t,fn){const a={...S};fn();const L=dif(a,S);guarda();pinta();avisa(t,()=>{for(const k of L)pon(S,k,a[k]);guarda();pinta()})}
+/* ---- pantallas ---- */
+const arriba=(t,a,b)=>`<header><div class="in tit"><a class="casa" href="./" aria-label="Ir al inicio"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5L12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/></svg></a><img src="tolo-reloj.webp" alt=""><h1>HORARIOS</h1></div><div class="in wk"><button data-paso="-1" aria-label="${a}">‹</button><h2>${t}</h2><button data-paso="1" aria-label="${b}">›</button></div></header>`;
+/* huecos: en el año, para que cada mes ocupe semanas enteras. hoja: un mes, por semanas, con los nombres a la izquierda */
+const huecos=n=>'<i></i>'.repeat(n);
+function hoja(mes,con){let h='';
+ for(let l=lun(mes+'-01');l.slice(0,7)<=mes;l=mas(l,7)){if(l<INI)continue;
+  h+=`<div class="cu se">${QUIEN.map(([,N],r)=>`<span class="q" style="grid-row:${r+2}">${N}</span>`).join('')}`;
+  for(let i=0;i<7;i++){const f=mas(l,i);if(f.slice(0,7)!==mes)continue;const T=QUIEN.map(([q])=>turno(q,f));
+   h+=`<button data-f="${f}" class="${f===hoy?'hoy':''}" style="grid-column:${i+2}" aria-pressed="${f===sel}" aria-label="${May(nom(f))}. ${QUIEN.map(([,N],k)=>N+': '+di(T[k])).join('. ')}"><b>${+f.slice(8)}</b>${T.map(t=>`<span class="${cl(t)}">${t[0]?COR[t[0]]:'?'}</span>`).join('')}</button>`}
+  h+='</div>'}
+ return `<div class="hoja">${con?`<h3>${tit(mes)}</h3>`:''}<div class="cu cb"><span></span>${'LMXJVSD'.split('').map(x=>`<span>${x}</span>`).join('')}</div>${h}</div>`}
+const tit=m=>May(MES[m.slice(5)-1])+' '+m.slice(0,4);
+function pmes(){const s=masMes(M,1);return arriba(tit(M),'Mes anterior','Mes siguiente')+`<div class="in dia"><div class="dt"><h3>${sel===hoy?'Hoy, '+nom(sel):May(nom(sel))}</h3>${de?'<button data-v="ano">‹ Año</button>':sel===base()&&M===sel.slice(0,7)?'':'<button data-hoy>Hoy</button>'}</div>
+ <div class="dos">${QUIEN.map(([q,n])=>{const t=turno(q,sel);return `<button class="${cl(t)}" data-ed="${q}" aria-label="Editar ${n}: ${di(t)}"><span>${n}<i>Editar</i></span><b>${t[0]?TUR[t[0]]:'?'}</b>${t[1]?'<small>Previsto</small>':''}</button>`}).join('')}</div><p id="gs" role="status"></p></div>
+ <div class="in mes">${hoja(M)}${hoja(s,1)}</div>`}
+function pano(){const Q=quien?[quien]:['p','n'];return arriba(yr,'Año anterior','Año siguiente')+`<div class="in"><div class="seg">${[['','Los dos'],...QUIEN].map(([q,n])=>`<button data-q="${q}" aria-pressed="${q===quien}">${n}</button>`).join('')}</div>
+ <div class="ley">${Object.keys(TUR).map(t=>`<span class="c ${t}">${TUR[t]}</span>`).join('')}${quien==='p'?'':'<span class="c m pr" style="line-height:18px">Previsto</span>'}</div>
+ <div class="cal">${MES.map((N,m)=>{const a=yr+'-'+String(m+1).padStart(2,'0'),n=new Date(yr,m+1,0).getDate();if(a<INI.slice(0,7))return '';let g='LMXJVSD'.split('').map(x=>`<span>${x}</span>`).join('')+huecos(ds(a+'-01'));
+ for(let i=1;i<=n;i++){const f=a+'-'+String(i).padStart(2,'0'),T=Q.map(q=>turno(q,f));g+=`<button data-a="${f}" class="${quien?cl(T[0]):''} ${f===hoy?'hoy':''}" aria-label="${May(nom(f))}. ${Q.map((q,j)=>(q==='p'?'Piti: ':'Moni: ')+di(T[j])).join('. ')}"><i>${i}</i>${quien?'':T.map(t=>`<u class="${cl(t)}"></u>`).join('')}</button>`}
+ return `<div><h3><button data-mes="${a}">${May(N)}</button></h3><div class="g ${quien?'uno':''}">${g+huecos(6-ds(a+'-'+n))}</div></div>`}).join('')}</div></div>`}
+function pinta(){$('#m').innerHTML=v==='mes'?pmes():pano();document.querySelectorAll('nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));estado()}
+function ficha(q){const t=turno(q,sel)[0];E=q;$('#d').innerHTML=`<form id="fo"><h2 tabindex="-1" autofocus>${q==='p'?'Piti':'Moni'}</h2><p>${May(nom(sel))}</p><div class="op" role="radiogroup" aria-label="Turno">${Object.keys(TUR).map(k=>`<label><input type="radio" name="tu" id="tu-${k}" value="${k}" required ${k===t?'checked':''}><span class="c ${k}">${TUR[k]}</span></label>`).join('')}</div>
+ <div class="has"><label for="f1">Desde<input type="date" id="f1" min="${INI}" value="${sel}" required></label><label for="f2">Hasta<input type="date" id="f2" min="${sel}" value="${sel}" required></label></div><div class="ac"><button class="btn pri">Guardar</button><button type="button" class="btn" data-ce>Cancelar</button></div></form>`;$('#d').showModal()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+ if(D.v){if(D.v==='mes'&&v==='ano'){sel=base();M=sel.slice(0,7)}v=D.v;de=0;pinta();scrollTo(0,0)}
+ else if(D.paso){if(v==='ano')yr=Math.max(+INI.slice(0,4),yr+ +D.paso);else{const n=masMes(M,+D.paso);if(n>=INI.slice(0,7))M=n}pinta();const o=$(`[data-paso="${D.paso}"]`);if(o)o.focus({preventScroll:true})}
+ else if('hoy' in D){sel=base();M=sel.slice(0,7);pinta();scrollTo(0,0)}
+ else if(D.f){sel=D.f;pinta();const r=$('.dia').getBoundingClientRect();if(r.top<0)scrollTo({top:scrollY+r.top,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+ else if(D.a||D.mes){v='mes';de=1;if(D.a&&D.a>=INI)sel=D.a;else if(D.mes)sel=D.mes+'-01'<INI?base():D.mes+'-01';M=(D.a||D.mes).slice(0,7);pinta();scrollTo(0,0)}
+ else if('q' in D){quien=D.q;pinta();$(`[data-q="${quien}"]`).focus({preventScroll:true})}
+ else if(D.ed)ficha(D.ed)
+ else if('ce' in D)$('#d').close()});
+document.addEventListener('change',e=>{if(e.target.id==='f1'){const h=$('#f2');h.min=e.target.value;if(h.value<h.min)h.value=h.min}});
+document.addEventListener('submit',e=>{e.preventDefault();const t=$('#fo input[name=tu]:checked').value,a=$('#f1').value,b=$('#f2').value,q=E;if(b<a)return;$('#d').close();
+ cambia('Guardado',()=>{for(let f=a,i=0;f<=b&&i<400;f=mas(f,1),i++)S[q+'|'+f]=t})});
+/* si se deja abierta y cambia el día, pasa sola a hoy */
+document.addEventListener('visibilitychange',()=>{const n=iso(new Date());if(!document.hidden&&n!==hoy){if(sel===base()){hoy=n;sel=base();M=sel.slice(0,7)}else hoy=n;if(!$('#d').open)pinta()}if(!document.hidden)sinc()});
+setInterval(()=>{if(!document.hidden)sinc()},30000);
+pinta();sinc();
+}
+</script></body></html>

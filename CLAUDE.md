@@ -1,8 +1,8 @@
-# PMR app (Menús y Limpieza)
-App familiar en GitHub Pages, sin compilar. `index.html` es el inicio, con las dos opciones; `menus.html` es Menús Monipit y `limpieza.html` la limpieza de los findes. Los datos viven en la hoja de Drive de los usuarios, a través de su Apps Script. La dirección del script se guarda en cada aparato (se pone una vez en Menús y vale para las dos): no escribirla nunca aquí, porque el repositorio es público.
+# PMR app (Menús, Limpieza y Horarios)
+App familiar en GitHub Pages, sin compilar. `index.html` es el inicio, con las tres opciones; `menus.html` es Menús Monipit, `limpieza.html` la limpieza de los findes y `horarios.html` los turnos de trabajo. Los datos viven en la hoja de Drive de los usuarios, a través de su Apps Script. La dirección del script se guarda en cada aparato (se pone una vez en Menús y vale para todas): no escribirla nunca aquí, porque el repositorio es público.
 
-## Aspecto (lo pidió el usuario, vale para las dos)
-- Mismo formato: arriba, botón de casa, Tolo (`tolo-come.webp`, `tolo-limpia.webp`) y el título en mayúsculas; debajo, las flechas con la fecha y nada más («Del 2 al 8 de enero», «2 y 3 de enero»); abajo, la barra de pestañas. El inicio, en morado degradado con dos botones en relieve.
+## Aspecto (lo pidió el usuario, vale para todas)
+- Mismo formato: arriba, botón de casa, Tolo (`tolo-come.webp`, `tolo-limpia.webp`, `tolo-reloj.webp`) y el título en mayúsculas; debajo, las flechas con la fecha y nada más («Del 2 al 8 de enero», «2 y 3 de enero»); abajo, la barra de pestañas. El inicio, en morado degradado con tres botones en relieve.
 - Sin textos de instrucciones ni explicaciones. De Drive solo se avisa si no se puede guardar.
 
 ## Limpieza
@@ -11,6 +11,12 @@ App familiar en GitHub Pages, sin compilar. `index.html` es el inicio, con las d
 - Se guarda entera en una fila de la pestaña Menus con weekId `limpieza`. No es una fecha y por eso Menús no la mira: no ponerle una.
 - Solo las tareas que han dicho los usuarios: no inventar ninguna. Cuándo toca cada una lo organizan ellos: lo que no tenga fecha dicha va «Sin fecha» (p vacía) y no sale en ningún finde.
 - La lista de partida es `inicial()`. Una clave nueva se añade sola a lo ya guardado (`alDia`); cambiar una que ya existe no cambia la guardada.
+
+## Horarios
+- Turnos: mañana, tarde, doble, libre y vacaciones. Las horas no se muestran.
+- El mes lo eligió el usuario: nombres a la izquierda y un cuadrado por día con el turno escrito. Nada de iniciales ni barras seguidas.
+- Los turnos no van en el repositorio, que es público: están en la fila `horarios` de la pestaña Menus. Formato en `horarios.html`: `f` tramos fijos, `r` alternancia por semanas, `s` lo cambiado a mano, que manda sobre todo. La app solo escribe `s`.
+- Los turnos de una foto se añaden a `f` en la hoja, sin tocar `s`. Lo que no se lea o no se sepa va con turno vacío (sale «?») y se pregunta. No subir la foto ni datos de otras personas.
 
 ## Añadir el menú del cole de un mes
 El usuario pasa una foto del menú mensual. Transcribirla y añadir los días a `menu-r.json`, sin borrar los meses anteriores:
