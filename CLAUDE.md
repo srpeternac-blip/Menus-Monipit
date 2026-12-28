@@ -1,6 +1,10 @@
 # PMR app (Menús y Limpieza)
 App familiar en GitHub Pages, sin compilar. `index.html` es el inicio, con las dos opciones; `menus.html` es Menús Monipit y `limpieza.html` la limpieza de los findes. Los datos viven en la hoja de Drive de los usuarios, a través de su Apps Script. La dirección del script se guarda en cada aparato (se pone una vez en Menús y vale para las dos): no escribirla nunca aquí, porque el repositorio es público.
 
+## Aspecto (lo pidió el usuario, vale para las dos)
+- Mismo formato: arriba, botón de casa, Tolo (`tolo-come.webp`, `tolo-limpia.webp`) y el título en mayúsculas; debajo, las flechas con la fecha; abajo, la barra de pestañas. El inicio, en morado degradado con dos botones en relieve.
+- Sin textos de instrucciones ni explicaciones. De Drive solo se avisa si no se puede guardar.
+
 ## Limpieza
 - Cada finde se nombra por su domingo. Lo no hecho pasa el lunes al finde siguiente, en rojo, y con «!!» a las dos semanas. En amarillo, solo las extras.
 - Crear o editar desde Finde cambia solo el texto de esa vez; desde Tareas, la tarea entera, con categoría y periodicidad.
