@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Limpieza, PMR app</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('menuPitiTheme')||'light'}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1530);--ink:light-dark(#10204a,#eef3ff);--soft:light-dark(#53618a,#a9b7de);--line:light-dark(#d5def5,#26366a);--field:light-dark(#e9effd,#18264f);--blue:light-dark(#1d4fd1,#17398f);--act:light-dark(#1d4fd1,#9dbbff);--on:light-dark(#fff,#0b1530);--pen:light-dark(#b3141c,#ffb3ad);--penb:light-dark(#ffd3cf,#5c1a1e);--esp:light-dark(#ffe071,#5c4a0c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+h1,h2,h3,p,ul{margin:0;padding:0}h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.1}ul{list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid #f08a00;outline-offset:2px}
+.in{max-width:720px;margin:auto;padding-inline:18px}
+header{background:var(--blue);color:#fff;padding-block:18px 22px}header p{opacity:.92;font-size:16px}
+.wk{display:flex;align-items:center;gap:8px}.wk>div{flex:1;text-align:center}.wk button{flex:none;width:46px;height:46px;border-radius:50%;background:#ffffff2b;font-size:24px;line-height:1}
+h1{font-size:clamp(27px,7.4vw,40px);text-wrap:balance}.wk h1{margin-bottom:5px}
+.vuelve{min-height:44px;font-weight:700;color:#fff}
+.btn{min-height:48px;padding:0 20px;border-radius:24px;font-weight:700;background:var(--field)}.pri{background:var(--act);color:var(--on)}.mas{width:100%;margin-top:20px}
+section{padding-top:26px}h3{font-size:22px;margin-bottom:4px}.nota{color:var(--soft);font-size:15px}
+.fi{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.ck{flex:1;display:flex;align-items:center;gap:14px;min-height:56px;text-align:left;font-weight:600;padding:7px 0;overflow-wrap:anywhere}
+.ck b{flex:none;width:30px;height:30px;border-radius:9px;border:2.5px solid var(--act);display:grid;place-items:center;color:transparent;font-size:19px;line-height:1}
+.ck[aria-pressed=true] span{color:var(--soft);text-decoration:line-through}.ck[aria-pressed=true] b{background:var(--act);color:var(--on)}
+.fi small,.ta small{display:block;font-weight:400;font-size:15px;color:var(--soft)}
+.ed{flex:none;min-height:48px;padding:0 0 0 14px;font-weight:600;font-size:16px;color:var(--act)}
+.esp,.roj{border:0;border-radius:14px;margin:6px -10px;padding-inline:10px}.esp{background:var(--esp)}.roj{background:var(--penb)}.roj .ck,.roj small,.roj .ed{color:var(--pen)}.roj .ck b{border-color:var(--pen)}.esp .ed,.esp .ck b{color:var(--ink);border-color:var(--ink)}.esp .ck b,.roj .ck b{color:transparent}.exc{flex:none;font:700 30px/1 Gabarito,sans-serif;color:var(--pen);letter-spacing:.04em}
+.cm{display:inline-block;background:#ffd43b;color:#33270a;border-radius:10px;padding:5px 12px;margin:2px 0 6px;font:700 18px/1.1 Gabarito,sans-serif}
+.fin{margin-top:22px;font:700 22px/1.2 Gabarito,sans-serif;color:var(--act)}
+.ta{display:flex;align-items:center;border-bottom:1px solid var(--line);min-height:56px}.ta div{flex:1;font-weight:600;padding:7px 0;overflow-wrap:anywhere}
+.seg{display:flex;background:var(--field);border-radius:24px;padding:4px;margin-top:18px}.seg button{flex:1;min-height:44px;border-radius:20px;font-weight:700}.seg [aria-pressed=true]{background:var(--act);color:var(--on)}
+.cal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px;padding-top:22px}@media(min-width:640px){.cal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cal h3{font-size:19px;margin-bottom:6px}.g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-size:13px;row-gap:3px}.g span{line-height:36px;color:var(--soft)}
+.g button{height:36px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;align-items:center;background:var(--field);border-radius:9px;font-weight:700}.g .ya{background:var(--act);color:var(--on)}.g .fal{background:var(--penb);color:var(--pen)}.g .act{outline:2.5px solid var(--act);outline-offset:1px}
+.ley{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:22px}.ley i{display:inline-block;width:16px;height:16px;border-radius:5px;margin-right:7px;vertical-align:-2px}
+.fila{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;align-items:center;width:100%;min-height:54px;text-align:left;border-bottom:1px solid var(--line);padding:7px 0}.fila b{font:700 19px/1.1 Gabarito,sans-serif}.fila span{font-weight:600}.fila small{display:block;color:var(--soft);font-weight:400;font-size:15px}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding-bottom:env(safe-area-inset-bottom,0px)}nav button,nav a{flex:1;max-width:220px;min-height:62px;font-weight:700;color:var(--soft)}nav a{display:grid;place-items:center;text-decoration:none}nav button[aria-current=page]{color:var(--act);box-shadow:inset 0 4px 0 var(--act)}
+dialog{border:0;border-radius:24px;background:var(--bg);color:var(--ink);width:min(520px,calc(100vw - 24px));max-height:90dvh;overflow:auto;padding:22px}dialog::backdrop{background:#07102bb3}dialog h2{font-size:27px}label{display:block;font-weight:600;margin:14px 0 6px}
+input,select,textarea{display:block;width:100%;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);padding:10px 14px;font-size:16px}textarea{resize:vertical}
+.ac{display:flex;gap:10px;margin-top:20px}.ac .btn{flex:1}.otras{margin-top:18px;border-top:1px solid var(--line)}.otras button{display:block;width:100%;text-align:left;min-height:50px;font-weight:600;color:var(--act);border-bottom:1px solid var(--line)}.otras .bo{color:var(--pen);border:0}
+#av{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:16px;padding:8px 10px 8px 18px;display:flex;gap:8px;align-items:center;width:max-content;max-width:calc(100vw - 32px);z-index:9;font-weight:600}#av button{min-height:44px;padding:0 10px;font-weight:700;text-decoration:underline}
+</style></head><body>
+<main id="m"></main>
+<nav aria-label="Vistas"><a href="./">Inicio</a><button data-v="fin">Finde</button><button data-v="ano">Año</button><button data-v="tar">Tareas</button></nav>
+<dialog id="d"></dialog><div id="av" role="status" hidden></div>
+<script>
+{
+const $=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+/* ---- fechas: cada finde se nombra por su domingo, y la semana va de lunes a domingo ---- */
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fe=f=>new Date(f+'T12:00'),mas=(f,n)=>{const d=fe(f);return iso(new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12))};
+const domDe=f=>mas(f,(7-fe(f).getDay())%7),ahora=()=>domDe(iso(new Date())),sem=(a,b)=>Math.round((fe(b)-fe(a))/6048e5);
+const MES='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' '),May=t=>t[0].toUpperCase()+t.slice(1);
+const nom=w=>{const a=fe(mas(w,-1)),b=fe(w),A=MES[a.getMonth()],B=MES[b.getMonth()];return a.getDate()+(A===B?'':' '+A)+' y '+b.getDate()+' '+B};
+const ordinal=w=>Math.ceil(+w.slice(8)/7),ultimo=w=>mas(w,7).slice(0,7)!==w.slice(0,7);
+/* ---- tareas: n texto, c categoría, p periodicidad, s primer finde ---- */
+const CAT=[['sem','Semanales','1'],['qui','Quincenales','2'],['men','Mensuales','m1'],['ext','Extras','0']];
+const PER=[['0','Una sola vez'],['1','Cada semana'],['2','Cada 2 semanas'],['m1','Cada mes'],['m2','Cada 2 meses'],['13','Cada 3 meses'],['26','Cada 6 meses'],['52','Una vez al año']];
+const INI='2027-01-03';
+const EXT={0:'Mandos a distancia y teclados*',1:'Juntas de la nevera*',2:'Caducados de la despensa*',3:'Debajo y detrás del sofá*',4:'Filtros de la campana*',5:'Pomos, interruptores y marcos de puertas*',6:'Horno por dentro*',7:'Repasar el botiquín*',8:'Microondas*',9:'Tele y pantallas',10:'Persianas de una habitación*',11:'Aspirar y girar el colchón*',12:'Lámparas y bombillas*',13:'Quitar la cal de grifos y ducha*',14:'Cristales del salón*',15:'Cambio de ropa de temporada*',16:'Detrás de la nevera',17:'Lavar los cubos de basura*',18:'Filtros del aire acondicionado',19:'Lavar unas cortinas',20:'Lavar las almohadas',21:'Guías y marcos de ventanas',22:'Desagües*',23:'Ordenar el congelador',24:'Ventiladores',25:'Mampara y juntas de la ducha*',35:'Cajón de los cubiertos',42:'Sacar y airear mantas y edredones',44:'Goma y cajetín de la lavadora',45:'Polvo de los radiadores',46:'El cajón de los trastos',47:'Camas y rascador del gato',49:'Baldas de la nevera',50:'Encima de los armarios'};
+function inicial(){const t={},pon=(c,p,l)=>l.forEach((n,i)=>t[c+i]={n,c,p,s:INI});
+ pon('sem','1',['Cambio de sábanas','Cambio de sábanas R','Fuente Tolo','Filtro jarra','Cafeteras','Escritorio','Cambio de paños y bayetas','Fregar suelos']);
+ pon('qui','2',['Regar plantas']);pon('men','m1',['Cambio de filtro fuente Tolo','Cambio de filtro jarra','Cierre mes inversiones','Cierre mes cuentas']);
+ for(const i in EXT)t['ext'+i]={n:EXT[i].replace('*',''),c:'ext',p:EXT[i].endsWith('*')?'26':'52',s:mas(INI,7*i)};
+ return {t,ok:{},mv:{},tx:{}}}
+/* ok['tarea|finde'] = hecha ese finde; mv['tarea|finde previsto'] = finde al que se pasa, o 0 si se quita; tx['tarea|finde previsto'] = texto cambiado solo esa vez */
+/* ---- datos: cada cambio se guarda al momento en el aparato y enseguida en la hoja de Drive de Menús ----
+   Va en una sola fila de la pestaña Menus, con weekId «limpieza»: no es una fecha, así que Menús no la mira.
+   Antes de escribir se lee la hoja y solo se cambia encima lo tocado aquí, para que podáis usarla los dos a la vez.
+   B es lo último que se sabe que hay en la hoja; lo que difiere de B está pendiente de subir. */
+const LS='limpieza',FILA='limpieza';let S=inicial(),B=null,url='',yendo=false,otra=false,fallo=false,ts;
+try{url=localStorage.getItem('menuPitiScriptUrl')||''}catch(e){}
+try{const g=JSON.parse(localStorage.getItem(LS));if(g&&g.S&&g.S.t){S=g.S;B=g.B}}catch(e){}
+function plano(X){const o={};for(const k in X.t)o['t|'+k]=JSON.stringify(X.t[k]);for(const k in X.ok)o['o|'+k]='1';for(const k in X.mv)o['m|'+k]=String(X.mv[k]);for(const k in X.tx)o['x|'+k]=X.tx[k];return o}
+const dif=(a,b)=>[...new Set([...Object.keys(a),...Object.keys(b)])].filter(k=>a[k]!==b[k]);
+function aplica(X,k,v){const q={t:'t',o:'ok',m:'mv',x:'tx'}[k[0]],c=k.slice(2);if(v===undefined)delete X[q][c];else X[q][c]=q==='t'?JSON.parse(v):q==='ok'?1:q==='mv'?(v==='0'?0:v):v}
+/* en la hoja, lo hecho va junto por finde para que ocupe poco */
+function empaqueta(X){const ok={};for(const c in X.ok){const [k,f]=c.split('|');(ok[f]=ok[f]||[]).push(k)}return {limpieza:{t:X.t,mv:X.mv,tx:X.tx,ok}}}
+function abre(d){if(!d||typeof d.menus!=='object')throw new Error('sin datos');const w=d.menus[FILA],L=w&&w.days&&w.days.limpieza;if(!L)return null;const X={t:L.t||{},mv:L.mv||{},tx:L.tx||{},ok:{}};for(const f in L.ok||{})for(const k of L.ok[f])X.ok[k+'|'+f]=1;return X}
+async function api(action,payload){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,payload})}),j=await r.json();if(!j.ok)throw new Error(j.error||'Error del script');return j.data}
+const local=()=>{try{localStorage.setItem(LS,JSON.stringify({S,B}))}catch(e){}};
+function estado(){const e=$('#gs');if(e)e.textContent=!url?'Sin conectar a Drive: entra una vez en Menús desde este aparato y conéctalo.':fallo?'Sin conexión con Drive, se guardará al volver.':yendo||!B||dif(plano(S),B).length?'Guardando…':'Guardado en Drive, lo veis los dos.'}
+function guarda(){local();estado();clearTimeout(ts);ts=setTimeout(sinc,400)}
+/* si los dos guardáis a la vez, uno puede pisar al otro: se mira un poco después y, si tu cambio se ha perdido, se repone */
+function vigila(L,ms){if(L.length)setTimeout(async()=>{try{const X=abre(await api('load')),V=X?plano(X):{},ya=plano(S);let n=0;for(const [k,v,o] of L)if(V[k]===o&&v!==o&&ya[k]===v){if(o===undefined)delete B[k];else B[k]=o;n++}if(n)sinc()}catch(e){}},ms)}
+async function sinc(){if(!url)return;if(yendo){otra=true;return}yendo=true;clearTimeout(ts);estado();
+ try{const R=abre(await api('load')),ini=plano(S),N=R?plano(R):{},X=R||{t:{},ok:{},mv:{},tx:{}};
+  /* aparato que entra por primera vez: solo cuenta como suyo lo que haya cambiado sobre la lista de partida */
+  const mios=R?dif(ini,B||plano(inicial())):Object.keys(ini);for(const k of mios)aplica(X,k,ini[k]);const Q=plano(X),cam=dif(Q,N);
+  if(cam.length){await api('saveWeek',{weekId:FILA,turno:'normal',days:empaqueta(X)});const Y=abre(await api('load'));if(!Y)throw new Error('no se ha guardado')}
+  const antes=plano(S),tarde=dif(antes,ini);B=Q;for(const k of tarde)aplica(X,k,antes[k]);S=X;fallo=false;local();
+  if(cam.length){const v=cam.map(k=>[k,Q[k],N[k]]);vigila(v,2500);vigila(v,9000)}
+  if(dif(plano(S),antes).length&&!$('#d').open&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))pinta();if(tarde.length)otra=true}
+ catch(e){fallo=true}
+ yendo=false;estado();if(otra){otra=false;ts=setTimeout(sinc,300)}else if(fallo)ts=setTimeout(sinc,15000)}
+function regla(t,w){if(w<t.s)return false;if(t.p==='0')return w===t.s;if(t.p[0]==='m'){const a=fe(t.s),b=fe(w),n=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth(),o=ordinal(t.s);return n%+t.p.slice(1)===0&&(ordinal(w)===o||(o===5&&ultimo(w)&&ordinal(w)===4))}return sem(t.s,w)%+t.p===0}
+/* fechas previstas que caen en ese finde, ya contando lo movido a mano */
+function previstas(k,w){const o=[];if(regla(S.t[k],w)&&S.mv[k+'|'+w]===undefined)o.push(w);for(const m in S.mv)if(S.mv[m]===w&&m.startsWith(k+'|'))o.push(m.slice(k.length+1));return o}
+/* todas las veces que tocaba antes de ese finde y siguen sin hacerse; x es la más antigua */
+function atraso(k,w){if(w>ahora())return null;const o=[];for(let x=mas(w,-7);x>=INI;x=mas(x,-7)){if(S.ok[k+'|'+x])break;o.push(...previstas(k,x));if(x<S.t[k].s)break}return o.length?{x:o.reduce((a,b)=>a<b?a:b),o}:null}
+const esp=k=>S.t[k].c==='ext';
+/* a: desde cuándo se arrastra, también si se pasó a mano */
+function lista(w){const r=[];for(const k in S.t){const t=S.t[k],ok=!!S.ok[k+'|'+w];if(t.x){if(ok)r.push({k,ok,o:[],n:t.n});continue}const p=previstas(k,w),z=atraso(k,w),o=[...p,...(z?z.o:[])];if(!o.length&&!ok)continue;const a=o.reduce((x,y)=>x<y?x:y,w),c=[...o].sort().reverse().find(x=>S.tx[k+'|'+x]);r.push({k,ok,o,a:a<w?a:null,n:c?S.tx[k+'|'+c]:t.n})}
+ const i=q=>q.a?-1:CAT.findIndex(x=>x[0]===S.t[q.k].c);return r.sort((a,b)=>i(a)-i(b)||(a.a||'').localeCompare(b.a||''))}
+let w=ahora(),act=w,v='fin',de=0,modo='cal',yr=+w.slice(0,4),q='',E=null,tm;
+function avisa(t,deshaz){const a=$('#av');a.innerHTML='<span></span>'+(deshaz?'<button>Deshacer</button>':'');a.firstChild.textContent=t;a.hidden=false;clearTimeout(tm);tm=setTimeout(()=>a.hidden=true,6000);if(deshaz)a.lastChild.onclick=()=>{a.hidden=true;deshaz();guarda();pinta()}}
+/* deshacer repone solo lo que tocó ese cambio, sin pisar lo que haya llegado del otro móvil */
+function cambia(t,fn){const a=plano(S);fn();const L=dif(a,plano(S));guarda();pinta();if(t)avisa(t,()=>{for(const k of L)aplica(S,k,a[k])})}
+/* ---- pantallas ---- */
+const fila=r=>{const roj=r.a&&!r.ok,g=roj&&sem(r.a,w)>=2;return `<li class="fi ${roj?'roj':esp(r.k)&&!r.ok?'esp':''}"><button class="ck" data-ok="${r.k}" aria-pressed="${r.ok}"><b aria-hidden="true">✓</b><span>${esc(r.n)}${roj?`<small>Pendiente desde el ${nom(r.a)}</small>`:''}</span></button>${g?'<span class="exc" role="img" aria-label="Dos semanas o más de retraso">!!</span>':''}${S.t[r.k].x?'':`<button class="ed" data-tx="${r.k}" aria-label="Editar ${esc(r.n)}">Editar</button>`}</li>`};
+function finde(){const L=lista(w),n=L.filter(r=>r.ok).length;
+ return `<header><div class="in">${de?'<button class="vuelve" data-v="ano">‹ Volver al año</button>':''}<div class="wk"><button data-w="-7" aria-label="Finde anterior">‹</button><div><h1>Fin de semana ${nom(w)}</h1>${ordinal(w)===1?'<p class="cm">CAMBIO DE MES</p>':''}<p>${w===act?'':w<act?'Ya pasado. ':'Más adelante. '}${n} de ${L.length} hechas</p></div><button data-w="7" aria-label="Finde siguiente">›</button></div></div></header>
+ <div class="in">${w<act?'':'<button class="btn pri mas" data-tn>Añadir tarea</button>'}${w===act?'':'<button class="btn mas" data-hoy style="margin-top:10px">Ir a este finde</button>'}
+ ${L.length&&n===L.length?'<p class="fin" role="status">Todo hecho. A disfrutar del finde.</p>':''}
+ <ul style="margin-top:14px">${L.map(fila).join('')||'<li class="nota">No hay nada para este finde.</li>'}</ul>
+ <p class="nota" id="gs" role="status" style="margin-top:26px"></p></div>`}
+const findes=(y,m)=>{const o=[];for(let d=domDe(iso(new Date(y,m,1,12)));d.slice(0,7)===y+'-'+String(m+1).padStart(2,'0');d=mas(d,7))o.push(d);return o};
+function clase(d){const L=lista(d),n=L.filter(r=>r.ok).length;return (L.length&&n===L.length?'ya':d<act&&n<L.length?'fal':'')+(d===act?' act':'')}
+const memo={};const cl=d=>memo[d]??(memo[d]=clase(d));
+function calendario(){for(const k in memo)delete memo[k];return `<p class="nota" style="margin-top:16px">Pincha en un finde para ver lo que toca y cambiarlo.</p><div class="cal">${MES.map((M,m)=>{const n=new Date(yr,m+1,0).getDate(),h=(new Date(yr,m,1).getDay()+6)%7;let g='LMXJVSD'.split('').map(x=>`<span>${x}</span>`).join('');
+ for(let i=1;i<=n;i++){const c=(h+i-1)%7,at=i===1?` style="grid-column:${c+1}"`:'';if(c<5){g+=`<span${at}>${i}</span>`;continue}const d=domDe(iso(new Date(yr,m,i,12))),dos=c===5&&i<n;g+=`<button class="${cl(d)}" data-f="${d}" style="grid-column:${c+1} / span ${dos?2:1}" aria-label="Fin de semana ${nom(d)}"><i style="font-style:normal">${i}</i>${dos?`<i style="font-style:normal">${++i}</i>`:''}</button>`}
+ return `<div><h3>${May(M)}</h3><div class="g">${g}</div></div>`}).join('')}</div><div class="ley nota"><span><i style="background:var(--act)"></i>Todo hecho</span><span><i style="background:var(--penb);border:1px solid var(--pen)"></i>Quedó algo</span><span><i style="border:2.5px solid var(--act)"></i>Este finde</span></div>`}
+function meses(){const b=q.toLowerCase(),R=MES.map((M,m)=>{const l=findes(yr,m).map(d=>{const L=lista(d),x=L.filter(r=>S.t[r.k].c!=='sem'),t=x.map(r=>r.n).join(', ');if(b&&!L.some(r=>r.n.toLowerCase().includes(b)))return '';const s=L.length-x.length;return `<button class="fila" data-f="${d}"><b>${fe(mas(d,-1)).getDate()} y ${+d.slice(8)}</b><span>${esc(t||'Solo las semanales')}<small>${L.length&&L.every(r=>r.ok)?'Todo hecho':s&&t?`y ${s} semanales`:''}</small></span></button>`}).join('');return l?`<section><h3>${May(M)}</h3>${l}</section>`:''}).join('');return R||'<p class="nota" style="padding-top:20px">Nada con ese nombre.</p>'}
+function ano(){return `<header><div class="in wk"><button data-y="-1" aria-label="Año anterior">‹</button><div><h1 style="margin:0">${yr}</h1></div><button data-y="1" aria-label="Año siguiente">›</button></div></header><div class="in"><div class="seg"><button data-mo="cal" aria-pressed="${modo==='cal'}">Calendario</button><button data-mo="mes" aria-pressed="${modo==='mes'}">Por meses</button></div>${modo==='cal'?calendario():`<input id="q" type="search" style="margin-top:16px" placeholder="Buscar: horno, plantas…" aria-label="Buscar tarea" value="${esc(q)}"><div id="fs">${meses()}</div>`}</div>`}
+const proxima=(k,d=act)=>{for(let i=0;i<120;i++,d=mas(d,7))if(previstas(k,d).length&&!S.ok[k+'|'+d])return d;return null};
+function tareas(){return `<header><div class="in"><h1>Tareas</h1></div></header><div class="in"><button class="btn pri mas" data-nu="${act}">Crear tarea</button>${CAT.map(([c,t])=>{const l=Object.keys(S.t).filter(k=>S.t[k].c===c&&!S.t[k].x&&!S.t[k].f).map(k=>[k,proxima(k),atraso(k,act)]).filter(([k,p,a])=>p||a);if(c==='ext')l.sort((a,b)=>(a[1]||'')<(b[1]||'')?-1:1);return `<section><h3>${t}</h3><ul>${l.map(([k,p,a])=>`<li class="ta"><div>${esc(S.t[k].n)}</div><button class="ed" data-ed="${k}" aria-label="Editar ${esc(S.t[k].n)}">Editar</button></li>`).join('')||'<li class="nota">Ninguna todavía.</li>'}</ul></section>`}).join('')}</div>`}
+function pinta(){$('#m').innerHTML=v==='fin'?finde():v==='ano'?ano():tareas();document.querySelectorAll('nav button').forEach(b=>b.dataset.v===(de&&v==='fin'?'ano':v)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));estado()}
+/* ---- desde el finde: solo el texto y solo esa vez ---- */
+function texto(k){const r=k&&lista(w).find(x=>x.k===k);E={k,r};$('#d').innerHTML=`<form id="ft"><h2>${k?'Editar tarea':'Añadir tarea'}</h2><label for="fn">Solo para el ${nom(w)}</label><textarea id="fn" rows="3" maxlength="300" required>${k?esc(r.n):''}</textarea><div class="ac"><button class="btn pri">Guardar</button><button type="button" class="btn" data-ce>Cancelar</button></div>${k&&!r.ok?`<div class="otras"><button type="button" data-ot="pasa">${w<act?'Pasarla al finde actual':'Pasarla al finde siguiente'}</button><button type="button" class="bo" data-ot="quita">Quitarla de este finde</button></div>`:''}</form>`;$('#d').showModal()}
+/* ---- desde Tareas: categoría y periodicidad ---- */
+function ficha(k,d){const t=k?S.t[k]:{n:'',c:'ext',p:'0'},s=k?proxima(k)||act:d;E={k,s};const D=[];let x=act;for(let i=0;i<106;i++,x=mas(x,7))D.push(x);if(!D.includes(s))D.push(s);
+ const op=(l,a)=>l.map(o=>`<option value="${o[0]}" ${o[0]===a?'selected':''}>${o[1]}</option>`).join('');
+ $('#d').innerHTML=`<form id="fo"><h2>${k?'Editar tarea':'Nueva tarea'}</h2><label for="fn">Qué hay que hacer</label><textarea id="fn" rows="2" maxlength="300" required>${esc(t.n)}</textarea><label for="fc">Categoría</label><select id="fc">${op(CAT,t.c)}</select><label for="fp">Cada cuánto</label><select id="fp">${op(PER,t.p)}</select><label for="fs2">${k?'Próximo finde que toca':'Desde qué finde'}</label><select id="fs2">${op(D.map(y=>[y,nom(y)+(y.slice(0,4)===act.slice(0,4)?'':' '+y.slice(0,4))]),s)}</select><div class="ac"><button class="btn pri">Guardar</button><button type="button" class="btn" data-ce>Cancelar</button></div>${k?`<div class="otras"><button type="button" class="bo" data-ot="borra">Borrar la tarea</button></div>`:''}</form>`;$('#d').showModal()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+ if(D.v){v=D.v;de=0;q='';if(v==='fin')w=act;pinta();if(!b.classList.contains('vuelve'))scrollTo(0,0)}
+ else if(D.w){const n=mas(w,+D.w);if(n>=INI||n>w){w=n;pinta()}else avisa('El primer finde es el '+nom(INI))}
+ else if('hoy' in D){w=act;de=0;v='fin';pinta()}
+ else if(D.f){w=D.f;v='fin';de=1;pinta();scrollTo(0,0)}
+ else if(D.y){yr=Math.max(2027,yr+ +D.y);pinta()}
+ else if(D.mo){modo=D.mo;pinta()}
+ else if(D.ok){const k=D.ok+'|'+w;cambia('',()=>{if(S.ok[k])delete S.ok[k];else S.ok[k]=1});const g=document.querySelector(`[data-ok="${D.ok}"]`);if(g)g.focus({preventScroll:true})}
+ else if(D.nu)ficha(null,D.nu)
+ else if(D.ed)ficha(D.ed)
+ else if('tn' in D)texto()
+ else if(D.tx)texto(D.tx)
+ else if(D.ot){const k=E.k,r=E.r;$('#d').close();
+  if(D.ot==='borra')cambia('Tarea borrada',()=>S.t[k].x=1);
+  else{const a=w<act?act:mas(w,7);cambia(D.ot==='pasa'?'Pasada al '+nom(a):'Quitada de este finde',()=>{delete S.ok[k+'|'+w];for(const o of r?r.o:[])S.mv[k+'|'+o]=D.ot==='pasa'?a:0})}}
+ else if('ce' in D)$('#d').close()});
+document.addEventListener('submit',e=>{e.preventDefault();const n=$('#fn').value.trim();if(e.target.id==='ft'){if(!n)return;$('#d').close();const {k,r}=E;if(!k)cambia('Añadida',()=>S.t['u'+Date.now().toString(36)]={n,c:'ext',p:'0',s:w,f:1});else if(n!==r.n)cambia('Cambiada solo este finde',()=>{if(S.t[k].p==='0')S.t[k].n=n;else for(const o of r.o.length?r.o:[w])S.tx[k+'|'+o]=n});return}
+ const c=$('#fc').value,p=$('#fp').value,s=$('#fs2').value;if(!n)return;$('#d').close();
+ if(!E.k)cambia('Añadida, '+nom(s),()=>S.t['u'+Date.now().toString(36)]={n,c,p,s});
+ else cambia('Guardada',()=>{const t=S.t[E.k];t.n=n;t.c=c;if(p!==t.p||s!==E.s){t.p=p;t.s=s;for(const m in S.mv)if(m.startsWith(E.k+'|'))delete S.mv[m]}})});
+document.addEventListener('change',e=>{if(e.target.id==='fc')$('#fp').value=CAT.find(x=>x[0]===e.target.value)[2]});
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;$('#fs').innerHTML=meses()}});
+/* si se deja abierta y llega el lunes, pasa sola al finde nuevo */
+document.addEventListener('visibilitychange',()=>{const n=ahora();if(!document.hidden&&n!==act){if(w===act)w=n;act=n;if(!$('#d').open)pinta()}if(!document.hidden)sinc()});
+setInterval(()=>{if(!document.hidden)sinc()},30000);
+pinta();sinc();
+}
+</script></body></html>
