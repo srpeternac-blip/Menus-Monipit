@@ -14,7 +14,8 @@ App familiar en GitHub Pages, sin compilar. `index.html` es el inicio, con las t
 
 ## Horarios
 - Turnos: mañana, tarde, doble, libre y vacaciones. Las horas no se muestran.
-- El mes lo eligió el usuario: nombres a la izquierda y un cuadrado por día con el turno escrito. Nada de iniciales ni barras seguidas.
+- El mes lo eligió el usuario: nombres a la izquierda y un cuadrado por día con el turno escrito. Nada de iniciales ni barras seguidas. Solo el calendario, sin bloque con el turno de hoy.
+- Editar son dos toques: el turno de un día y el color, que queda puesto sin confirmar. «Hasta» sirve para varios días seguidos.
 - Los turnos no van en el repositorio, que es público: están en la fila `horarios` de la pestaña Menus. Formato en `horarios.html`: `f` tramos fijos, `r` alternancia por semanas, `s` lo cambiado a mano, que manda sobre todo. La app solo escribe `s`.
 - Los turnos de una foto se añaden a `f` en la hoja, sin tocar `s`. Lo que no se lea o no se sepa va con turno vacío (sale «?») y se pregunta. No subir la foto ni datos de otras personas.
 
